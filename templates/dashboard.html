@@ -3,546 +3,458 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkillGraph | Student Dashboard</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillGraph | Dark Premium Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#080b16;
+ --sidebar:#0d1222;
+ --card:#11182b;
+ --card2:#151d33;
+ --border:#222c45;
+ --purple:#906bff;
+ --purple2:#b18cff;
+ --text:#f3f1ff;
+ --muted:#929bb5;
+ --green:#42d6a4;
+ --blue:#55a8ff;
+}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none}
+.layout{display:flex;min-height:100vh}
 
-        body.dashboard-page {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #f6f7fc;
-            color: #25234b;
-        }
+/* SIDEBAR */
+.sidebar{
+ width:255px;min-width:255px;
+ background:var(--sidebar);
+ border-right:1px solid var(--border);
+ padding:28px 17px;
+ display:flex;flex-direction:column;
+}
+.brand{font-size:27px;font-weight:800;letter-spacing:-1.3px;padding:0 13px;margin-bottom:43px}
+.brand span{color:var(--purple2)}
+.menu-label{font-size:10px;color:#68738f;font-weight:800;letter-spacing:1.8px;padding:0 13px;margin-bottom:14px}
+.sidebar nav a,.bottom a{
+ display:flex;align-items:center;gap:12px;
+ padding:13px 14px;margin-bottom:7px;
+ border-radius:10px;color:#9ca7c2;
+ font-size:12px;font-weight:600;transition:.25s;
+}
+.sidebar nav a:hover,.sidebar nav a.active,.bottom a:hover{
+ background:linear-gradient(100deg,#7653e8,#543bb2);
+ color:white;box-shadow:0 5px 20px #7653e83d;
+}
+.nav-icon{width:20px;text-align:center;font-size:16px}
+.bottom{margin-top:auto;border-top:1px solid var(--border);padding-top:20px}
 
-        a { text-decoration: none; }
+/* MAIN */
+.main{flex:1;min-width:0;padding:30px 4%}
+.header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.header h2{font-size:23px;font-weight:700}
+.header p{font-size:12px;color:var(--muted);margin-top:7px}
+.user-area{display:flex;align-items:center;gap:12px}
+.user-info{text-align:right}
+.user-info strong{display:block;font-size:12px}
+.user-info small{font-size:10px;color:var(--muted)}
+.avatar{
+ width:45px;height:45px;border-radius:14px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#7956ed,#bd78f7);
+ font-size:18px;font-weight:800;
+ box-shadow:0 0 22px #906bff55;
+}
 
-        .dashboard-layout {
-            display: flex;
-            min-height: 100vh;
-        }
+/* HERO */
+.hero{
+ position:relative;overflow:hidden;
+ display:flex;align-items:center;justify-content:space-between;gap:20px;
+ padding:38px 40px;min-height:225px;
+ border:1px solid #7656cb65;border-radius:22px;
+ background:linear-gradient(110deg,#171333,#2a1c57 55%,#39246d);
+ box-shadow:0 10px 40px #6c45d51c;margin-bottom:35px;
+}
+.hero:before,.hero:after{
+ content:"";position:absolute;border-radius:50%;background:#ffffff0b;
+}
+.hero:before{width:300px;height:300px;right:90px;top:-170px}
+.hero:after{width:220px;height:220px;right:-50px;bottom:-140px}
+.hero-content{position:relative;z-index:2;max-width:650px}
+.tag{
+ display:inline-block;padding:7px 12px;border:1px solid #a58aff55;
+ background:#a58aff18;color:#c5b2ff;border-radius:30px;
+ font-size:9px;font-weight:800;letter-spacing:1.5px;margin-bottom:16px;
+}
+.hero h1{font-size:29px;line-height:1.4;margin-bottom:11px}
+.hero p{color:#c3badf;font-size:12px;line-height:1.9;margin-bottom:22px}
+.hero-btn{
+ display:inline-block;padding:12px 19px;border-radius:9px;
+ background:linear-gradient(100deg,#a17bff,#7655e9);
+ color:white;font-size:11px;font-weight:800;
+ box-shadow:0 5px 20px #8c65fa44;transition:.25s;
+}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #8c65fa77}
+.hero-art{
+ width:145px;height:145px;min-width:145px;
+ display:grid;place-items:center;position:relative;z-index:2;
+ border:1px solid #a58aff55;border-radius:35px;
+ background:#a58aff16;font-size:72px;
+ box-shadow:0 0 35px #8b62f52b;transform:rotate(5deg);
+}
 
-        /* SIDEBAR */
-        .sidebar {
-            width: 260px;
-            min-width: 260px;
-            background: linear-gradient(180deg,#292568,#44358f);
-            padding: 30px 18px;
-            display: flex;
-            flex-direction: column;
-            color: white;
-        }
+/* SECTION */
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.section-heading h2{font-size:17px}
+.section-heading span{font-size:9px;letter-spacing:1px;color:#737f9e}
 
-        .brand {
-            font-size: 27px;
-            font-weight: 800;
-            padding: 0 12px;
-            margin-bottom: 42px;
-            letter-spacing: -.8px;
-        }
+/* STATS */
+.stats{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:16px;margin-bottom:31px;
+}
+.stat{
+ background:linear-gradient(145deg,#151d33,#101728);
+ border:1px solid var(--border);border-radius:15px;
+ padding:21px;position:relative;overflow:hidden;transition:.25s;
+}
+.stat:after{
+ content:"";position:absolute;width:100px;height:100px;
+ right:-45px;bottom:-55px;border-radius:50%;background:#906bff0c;
+}
+.stat:hover{transform:translateY(-5px);border-color:#795eea;box-shadow:0 8px 28px #795eea19}
+.stat-icon{
+ width:43px;height:43px;display:grid;place-items:center;
+ border-radius:12px;background:#906bff20;font-size:20px;
+}
+.stat-label{font-size:10px;color:var(--muted);font-weight:600;margin-top:17px}
+.stat-number{font-size:29px;font-weight:800;margin-top:7px;color:#f5f2ff}
+.stat-note{font-size:10px;color:#77829e;margin-top:8px;line-height:1.7}
+.icon-blue{background:#55a8ff20}
+.icon-green{background:#42d6a420}
+.icon-orange{background:#ffae5a20}
+.icon-pink{background:#f17bb820}
+.icon-cyan{background:#47d4dd20}
 
-        .brand span { color: #b8aaff; }
+/* PANELS */
+.overview{display:grid;grid-template-columns:1.2fr .8fr;gap:17px;margin-bottom:32px}
+.panel{
+ background:linear-gradient(145deg,#141c31,#101728);
+ border:1px solid var(--border);border-radius:17px;padding:23px;
+}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px;gap:10px}
+.panel-head h3{font-size:14px}
+.panel-head span{font-size:9px;color:#7985a0}
+.progress-layout{display:flex;align-items:center;gap:24px}
+.ring{
+ width:140px;height:140px;min-width:140px;border-radius:50%;
+ display:grid;place-items:center;position:relative;
+ background:conic-gradient(var(--purple) {{ learning_percentage|default:0 }}%,#27304a 0);
+ box-shadow:0 0 24px #906bff20;
+}
+.ring:before{content:"";position:absolute;width:108px;height:108px;border-radius:50%;background:#141c31}
+.ring-text{position:relative;text-align:center}
+.ring-text strong{display:block;font-size:25px;color:#c3aaff}
+.ring-text small{font-size:9px;color:var(--muted)}
+.progress-copy h4{font-size:13px;margin-bottom:9px}
+.progress-copy p{font-size:10px;line-height:1.9;color:var(--muted)}
+.progress-track{height:8px;background:#27304a;border-radius:20px;overflow:hidden;margin-top:14px}
+.progress-fill{height:100%;width:{{ learning_percentage|default:0 }}%;background:linear-gradient(90deg,#7956ed,#c18cff);border-radius:20px}
+.progress-detail{display:flex;justify-content:space-between;margin-top:10px;color:#8791aa;font-size:9px}
 
-        .menu-heading {
-            color: #bdb7e8;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            padding: 0 13px;
-            margin-bottom: 15px;
-        }
+/* SKILL LEVELS */
+.level-list{display:grid;gap:19px}
+.level-row{display:flex;align-items:center;gap:10px}
+.level-name{width:90px;font-size:10px;color:#a5afc7}
+.level-track{flex:1;height:7px;background:#27304a;border-radius:20px;overflow:hidden}
+.level-fill{height:100%;border-radius:20px}
+.beginner{background:#42d6a4}
+.intermediate{background:#55a8ff}
+.advanced{background:#b18cff}
+.level-value{width:20px;text-align:right;font-size:10px;font-weight:700}
 
-        .sidebar > a,
-        .sidebar-bottom a {
-            display: block;
-            padding: 13px 14px;
-            margin-bottom: 7px;
-            color: #e5e2fa;
-            font-size: 14px;
-            font-weight: 600;
-            border-radius: 10px;
-            transition: .25s;
-        }
+/* TOOLS */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tool{
+ display:flex;flex-direction:column;min-height:190px;
+ padding:22px;border:1px solid var(--border);border-radius:16px;
+ background:linear-gradient(145deg,#151d33,#101728);transition:.25s;
+}
+.tool:hover{transform:translateY(-6px);border-color:#8062e8;box-shadow:0 10px 30px #7656e81b}
+.tool-icon{
+ width:45px;height:45px;display:grid;place-items:center;
+ border-radius:13px;background:#906bff20;font-size:21px;margin-bottom:16px;
+}
+.tool h3{font-size:13px;margin-bottom:9px}
+.tool p{font-size:10px;color:var(--muted);line-height:1.8;margin-bottom:16px}
+.tool strong{font-size:10px;color:#ad91ff;margin-top:auto}
 
-        .sidebar > a:hover,
-        .sidebar-bottom a:hover,
-        .sidebar > a.active {
-            background: rgba(255,255,255,.16);
-            color: white;
-            transform: translateX(3px);
-        }
+/* PROFILE */
+.profile{
+ margin-top:32px;padding:24px;border:1px solid var(--border);
+ border-radius:16px;background:linear-gradient(145deg,#151d33,#101728);
+}
+.profile h2{font-size:15px;margin-bottom:18px}
+.profile-info{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.profile-info p{
+ padding:14px;background:#0c1324;border:1px solid #222c45;
+ border-radius:9px;color:#a2acc2;font-size:11px;overflow-wrap:anywhere;
+}
+.profile-info strong{color:#f0edff}
+.logout{
+ display:inline-block;margin-top:17px;padding:11px 17px;
+ border-radius:8px;background:#7656e8;color:white;font-size:10px;font-weight:700;
+}
+.logout:hover{background:#6144cb}
+.footer{text-align:center;padding:23px;margin-top:35px;border-top:1px solid var(--border);color:#737f9a;font-size:10px;line-height:2}
 
-        .sidebar-bottom {
-            margin-top: auto;
-            padding-top: 25px;
-            border-top: 1px solid rgba(255,255,255,.16);
-        }
-
-        /* MAIN */
-        .dashboard-main {
-            flex: 1;
-            min-width: 0;
-            padding: 32px 4%;
-        }
-
-        .dashboard-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 28px;
-        }
-
-        .dashboard-header h2 {
-            color: #292568;
-            font-size: 25px;
-            margin-bottom: 6px;
-        }
-
-        .dashboard-header p {
-            color: #85839b;
-            font-size: 14px;
-        }
-
-        .user-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg,#7665ee,#a45ce3);
-            color: white;
-            font-size: 21px;
-            font-weight: 800;
-            box-shadow: 0 5px 15px rgba(100,80,220,.2);
-        }
-
-        /* WELCOME */
-        .welcome-banner {
-            padding: 37px 40px;
-            border-radius: 20px;
-            color: white;
-            background: linear-gradient(115deg,#393080,#7561e8);
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 12px 30px rgba(72,55,160,.16);
-            margin-bottom: 38px;
-        }
-
-        .welcome-banner::after {
-            content: "✦";
-            position: absolute;
-            right: 65px;
-            top: -55px;
-            font-size: 210px;
-            color: rgba(255,255,255,.08);
-        }
-
-        .welcome-banner h1 {
-            font-size: 29px;
-            margin-bottom: 12px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .welcome-banner p {
-            color: #e3dfff;
-            line-height: 1.7;
-            font-size: 15px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .section-heading {
-            color: #292568;
-            font-size: 20px;
-            margin-bottom: 20px;
-        }
-
-        /* STATISTICS */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4,1fr);
-            gap: 19px;
-            margin-bottom: 40px;
-        }
-
-        .stat-card {
-            background: white;
-            border: 1px solid #efedfa;
-            border-radius: 15px;
-            padding: 23px;
-            box-shadow: 0 5px 20px rgba(40,35,100,.04);
-            transition: .3s;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(70,55,150,.09);
-        }
-
-        .stat-card > span {
-            display: inline-flex;
-            width: 45px;
-            height: 45px;
-            justify-content: center;
-            align-items: center;
-            border-radius: 12px;
-            background: #f0edff;
-            font-size: 22px;
-            margin-bottom: 15px;
-        }
-
-        .stat-card h3 {
-            color: #77758e;
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
-
-        .stat-card h2 {
-            color: #5144bb;
-            font-size: 24px;
-            margin-bottom: 5px;
-        }
-
-        .stat-card p {
-            color: #9290a5;
-            font-size: 13px;
-            line-height: 1.6;
-            margin-top: 5px;
-        }
-
-        /* TOOL CARDS */
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(3,1fr);
-            gap: 20px;
-        }
-
-        .tool-card {
-            background: white;
-            border: 1px solid #efedfa;
-            border-radius: 16px;
-            padding: 25px;
-            min-height: 205px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            box-shadow: 0 5px 20px rgba(40,35,100,.04);
-            transition: .3s;
-        }
-
-        .tool-card:hover {
-            transform: translateY(-7px);
-            border-color: #d8d1ff;
-            box-shadow: 0 15px 30px rgba(70,55,150,.11);
-        }
-
-        .tool-card > span {
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f0edff;
-            border-radius: 13px;
-            font-size: 23px;
-            margin-bottom: 17px;
-        }
-
-        .tool-card h3 {
-            color: #302b68;
-            font-size: 17px;
-            margin-bottom: 10px;
-        }
-
-        .tool-card p {
-            color: #85839b;
-            font-size: 13px;
-            line-height: 1.7;
-            margin-bottom: 18px;
-        }
-
-        .tool-card strong {
-            color: #6756df;
-            font-size: 13px;
-            margin-top: auto;
-        }
-
-        /* PROFILE */
-        .profile-section {
-            margin-top: 38px;
-            background: white;
-            border: 1px solid #efedfa;
-            padding: 27px;
-            border-radius: 16px;
-            box-shadow: 0 5px 20px rgba(40,35,100,.04);
-        }
-
-        .profile-section h2 {
-            color: #292568;
-            font-size: 20px;
-            margin-bottom: 20px;
-        }
-
-        .profile-info {
-            display: grid;
-            grid-template-columns: repeat(2,1fr);
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .profile-info p {
-            color: #77758e;
-            background: #f8f8ff;
-            border-radius: 9px;
-            padding: 14px;
-            font-size: 14px;
-            overflow-wrap: anywhere;
-        }
-
-        .profile-info strong { color: #38345f; }
-
-        .logout-profile {
-            display: inline-block;
-            padding: 11px 18px;
-            color: white;
-            background: #6756df;
-            border-radius: 9px;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .dashboard-footer {
-            text-align: center;
-            color: #89879c;
-            font-size: 13px;
-            margin-top: 45px;
-            padding: 20px;
-            border-top: 1px solid #eae8f3;
-        }
-
-        .dashboard-footer p { margin-top: 7px; }
-
-        @media(max-width: 1100px) {
-            .stats-grid { grid-template-columns: repeat(2,1fr); }
-            .tools-grid { grid-template-columns: repeat(2,1fr); }
-        }
-
-        @media(max-width: 750px) {
-            .dashboard-layout { flex-direction: column; }
-            .sidebar {
-                width: 100%;
-                min-width: 0;
-                padding: 20px;
-            }
-            .brand { margin-bottom: 20px; }
-            .sidebar > a,
-            .sidebar-bottom a {
-                display: inline-block;
-                margin: 3px;
-                padding: 10px;
-                font-size: 12px;
-            }
-            .menu-heading { margin-bottom: 8px; }
-            .sidebar-bottom {
-                margin-top: 15px;
-                padding-top: 12px;
-            }
-            .dashboard-main { padding: 25px 5%; }
-            .welcome-banner { padding: 28px 22px; }
-            .welcome-banner h1 { font-size: 23px; }
-        }
-
-        @media(max-width: 500px) {
-            .stats-grid,
-            .tools-grid,
-            .profile-info {
-                grid-template-columns: 1fr;
-            }
-            .dashboard-header h2 { font-size: 20px; }
-        }
-    </style>
+/* RESPONSIVE */
+@media(max-width:1100px){.stats,.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){
+ .layout{flex-direction:column}
+ .sidebar{width:100%;min-width:0;padding:20px}
+ .brand{margin-bottom:20px}
+ .sidebar nav{display:flex;flex-wrap:wrap;gap:4px}
+ .sidebar nav a{margin:0}
+ .bottom{margin-top:15px}
+ .overview{grid-template-columns:1fr}
+ .main{padding:25px 4%}
+}
+@media(max-width:550px){
+ .stats,.tools,.profile-info{grid-template-columns:1fr}
+ .hero{padding:25px 20px}
+ .hero h1{font-size:22px}
+ .hero-art{display:none}
+ .header h2{font-size:18px}
+ .user-info{display:none}
+ .progress-layout{flex-direction:column;align-items:flex-start}
+ .ring{width:125px;height:125px;min-width:125px}
+ .ring:before{width:96px;height:96px}
+}
+</style>
 </head>
 
-<body class="dashboard-page">
+<body>
+<div class="layout">
 
-<div class="dashboard-layout">
+<aside class="sidebar">
+ <h2 class="brand">SkillGraph<span>.</span></h2>
+ <p class="menu-label">MAIN WORKSPACE</p>
+ <nav>
+  <a href="{% url 'dashboard' %}" class="active"><span class="nav-icon">▦</span>Dashboard</a>
+  <a href="{% url 'skill_list' %}"><span class="nav-icon">✦</span>My Skills</a>
+  <a href="{% url 'dependency_list' %}"><span class="nav-icon">◈</span>Skill Dependency Graph</a>
+  <a href="{% url 'skill_gap_analyzer' %}"><span class="nav-icon">◎</span>Skill Gap Analyzer</a>
+  <a href="{% url 'career_comparison' %}"><span class="nav-icon">⚖</span>Career Comparison</a>
+  <a href="{% url 'roadmap_list' %}"><span class="nav-icon">⌁</span>Learning Roadmap</a>
+  <a href="{% url 'progress_dashboard' %}"><span class="nav-icon">▤</span>Progress Analytics</a>
+  {% if request.user.is_staff %}
+  <a href="{% url 'admin:index' %}"><span class="nav-icon">⚙</span>Admin Panel</a>
+  {% endif %}
+ </nav>
+ <div class="bottom">
+  <a href="#profile"><span class="nav-icon">♙</span>My Profile</a>
+  <a href="{% url 'logout' %}"><span class="nav-icon">↪</span>Logout</a>
+ </div>
+</aside>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+<main class="main">
 
-        <h2 class="brand">SkillGraph<span>.</span></h2>
+<header class="header">
+ <div>
+  <h2>Dashboard Overview</h2>
+  <p>Welcome back, {{ request.user.username }}! Your learning journey continues.</p>
+ </div>
+ <div class="user-area">
+  <div class="user-info">
+   <strong>{{ request.user.username|title }}</strong>
+   <small>Student Account</small>
+  </div>
+  <div class="avatar">{{ request.user.username|first|upper }}</div>
+ </div>
+</header>
 
-        <p class="menu-heading">MAIN MENU</p>
+<section class="hero">
+ <div class="hero-content">
+  <span class="tag">YOUR PERSONAL LEARNING SPACE</span>
+  <h1>Build Skills. Shape Your Future. 🚀</h1>
+  <p>Welcome back, {{ request.user.username|title }}! Discover your strengths, identify skill gaps and follow a clear learning path towards your dream career.</p>
+  <a href="{% url 'skill_list' %}" class="hero-btn">Explore My Skills →</a>
+ </div>
+ <div class="hero-art">🚀</div>
+</section>
 
-        <a href="{% url 'dashboard' %}" class="active">▦ Dashboard</a>
-
-        <a href="{% url 'skill_list' %}">✦ My Skills</a>
-
-        <a href="{% url 'dependency_list' %}">◈ Skill Dependency Graph</a>
-
-        <a href="{% url 'skill_gap_analyzer' %}">🎯 Skill Gap Analyzer</a>
-
-        <a href="{% url 'career_comparison' %}">⚖️ Career Comparison</a>
-
-        <a href="{% url 'roadmap_list' %}">🗺 Learning Roadmap</a>
-
-        <a href="{% url 'progress_dashboard' %}">📊 Progress Analytics</a>
-
-        {% if request.user.is_staff %}
-        <a href="{% url 'admin:index' %}">⚙️ Admin Panel</a>
-        {% endif %}
-
-        <div class="sidebar-bottom">
-            <a href="#profile">♙ My Profile</a>
-            <a href="{% url 'logout' %}">↪ Logout</a>
-        </div>
-
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <main class="dashboard-main">
-
-        <header class="dashboard-header">
-            <div>
-                <h2>Dashboard Overview</h2>
-                <p>Welcome back, {{ request.user.username }}!</p>
-            </div>
-
-            <div class="user-avatar">
-                {{ request.user.username|first|upper }}
-            </div>
-        </header>
-
-        <section class="welcome-banner">
-            <h1>Welcome to SkillGraph! 👋</h1>
-            <p>
-                Build your skills, identify learning gaps
-                and achieve your career goals.
-            </p>
-        </section>
-
-        <h2 class="section-heading">Your Learning Overview</h2>
-
-        <section class="stats-grid">
-
-            <div class="stat-card">
-                <span>📚</span>
-                <h3>My Skills</h3>
-                <h2>Manage</h2>
-                <p>Your technical skills</p>
-            </div>
-
-            <div class="stat-card">
-                <span>🎯</span>
-                <h3>Skill Analysis</h3>
-                <h2>Explore</h2>
-                <p>Analyze your learning needs</p>
-            </div>
-
-            <div class="stat-card">
-                <span>🗺️</span>
-                <h3>Roadmap</h3>
-                <h2>Plan</h2>
-                <p>Your learning journey</p>
-            </div>
-
-            <div class="stat-card">
-                <span>📈</span>
-                <h3>Progress</h3>
-                <h2>Track</h2>
-                <p>Your learning achievements</p>
-            </div>
-
-        </section>
-
-        <h2 class="section-heading">Explore Your Learning Tools</h2>
-
-        <section class="tools-grid">
-
-            <a href="{% url 'skill_list' %}" class="tool-card" id="skills">
-                <span>💡</span>
-                <h3>My Skills</h3>
-                <p>Add, view and manage your technical skills.</p>
-                <strong>Explore Skills →</strong>
-            </a>
-
-            <a href="{% url 'dependency_list' %}" class="tool-card" id="analyzer">
-                <span>🔍</span>
-                <h3>Skill Dependency Graph</h3>
-                <p>Connect skills and understand their learning order.</p>
-                <strong>Explore Dependencies →</strong>
-            </a>
-
-            <a href="{% url 'skill_gap_analyzer' %}" class="tool-card" id="skill-gap">
-                <span>🎯</span>
-                <h3>Skill Gap Analyzer</h3>
-                <p>Compare your existing skills with career requirements.</p>
-                <strong>Analyze My Skills →</strong>
-            </a>
-
-            <a href="{% url 'career_comparison' %}" class="tool-card" id="career-comparison">
-                <span>⚖️</span>
-                <h3>Career Comparison</h3>
-                <p>Compare different career roles and find your best skill match.</p>
-                <strong>Compare Careers →</strong>
-            </a>
-
-            <a href="{% url 'roadmap_list' %}" class="tool-card" id="roadmap">
-                <span>🛤️</span>
-                <h3>Learning Roadmap</h3>
-                <p>Follow your personalized learning path.</p>
-                <strong>Open Learning Roadmap →</strong>
-            </a>
-
-            <a href="{% url 'progress_dashboard' %}" class="tool-card" id="progress">
-                <span>📊</span>
-                <h3>Progress Analytics</h3>
-                <p>Track completed, pending and ongoing learning skills.</p>
-                <strong>View Progress Analytics →</strong>
-            </a>
-
-        </section>
-
-        <!-- PROFILE -->
-        <section class="profile-section" id="profile">
-
-            <h2>♙ My Profile</h2>
-
-            <div class="profile-info">
-                <p>
-                    <strong>Username:</strong>
-                    {{ request.user.username }}
-                </p>
-
-                <p>
-                    <strong>Email:</strong>
-                    {{ request.user.email }}
-                </p>
-            </div>
-
-            <a href="{% url 'logout' %}" class="logout-profile">
-                Logout from Account →
-            </a>
-
-        </section>
-
-        <footer class="dashboard-footer">
-            SkillGraph © 2026
-            <p>Learn • Analyze • Grow</p>
-        </footer>
-
-    </main>
-
+<div class="section-heading">
+ <h2>Your Learning Overview</h2>
+ <span>LIVE ACCOUNT STATISTICS</span>
 </div>
 
+<section class="stats">
+ <div class="stat">
+  <span class="stat-icon">📚</span>
+  <p class="stat-label">TOTAL SKILLS</p>
+  <h2 class="stat-number">{{ total_skills }}</h2>
+  <p class="stat-note">{{ beginner_skills }} Beginner · {{ intermediate_skills }} Intermediate · {{ advanced_skills }} Advanced</p>
+ </div>
+ <div class="stat">
+  <span class="stat-icon icon-blue">🗺️</span>
+  <p class="stat-label">LEARNING ROADMAPS</p>
+  <h2 class="stat-number">{{ total_roadmaps }}</h2>
+  <p class="stat-note">{{ active_roadmaps }} Active Roadmaps</p>
+ </div>
+ <div class="stat">
+  <span class="stat-icon icon-green">🎯</span>
+  <p class="stat-label">CAREER ROLES</p>
+  <h2 class="stat-number">{{ total_careers }}</h2>
+  <p class="stat-note">Available career paths</p>
+ </div>
+ <div class="stat">
+  <span class="stat-icon icon-orange">🔗</span>
+  <p class="stat-label">SKILL DEPENDENCIES</p>
+  <h2 class="stat-number">{{ total_dependencies }}</h2>
+  <p class="stat-note">Connected skill relationships</p>
+ </div>
+ <div class="stat">
+  <span class="stat-icon icon-pink">📖</span>
+  <p class="stat-label">TOTAL LEARNING STEPS</p>
+  <h2 class="stat-number">{{ total_steps }}</h2>
+  <p class="stat-note">{{ completed_steps }} Steps completed</p>
+ </div>
+ <div class="stat">
+  <span class="stat-icon icon-cyan">🏆</span>
+  <p class="stat-label">COMPLETED PROGRESS</p>
+  <h2 class="stat-number">{{ completed_progress }}</h2>
+  <p class="stat-note">Out of {{ total_progress }} progress records</p>
+ </div>
+</section>
+
+<div class="section-heading">
+ <h2>Performance & Skill Levels</h2>
+ <span>YOUR LEARNING ACTIVITY</span>
+</div>
+
+<section class="overview">
+
+ <div class="panel">
+  <div class="panel-head">
+   <h3>Overall Learning Progress</h3>
+   <span>COMPLETION RATE</span>
+  </div>
+  <div class="progress-layout">
+   <div class="ring">
+    <div class="ring-text">
+     <strong>{{ learning_percentage }}%</strong>
+     <small>COMPLETED</small>
+    </div>
+   </div>
+   <div class="progress-copy">
+    <h4>Keep up the great work!</h4>
+    <p>You have completed {{ completed_progress }} out of {{ total_progress }} recorded learning activities. Every step takes you closer to your career goals.</p>
+    <div class="progress-track">
+     <div class="progress-fill"></div>
+    </div>
+    <div class="progress-detail">
+     <span>{{ completed_progress }} Completed</span>
+     <span>{{ total_progress }} Total Activities</span>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-head">
+   <h3>Your Skill Levels</h3>
+   <span>SKILL BREAKDOWN</span>
+  </div>
+  <div class="level-list">
+   <div class="level-row">
+    <span class="level-name">Beginner</span>
+    <div class="level-track"><div class="level-fill beginner" style="width:{% if total_skills %}{% widthratio beginner_skills total_skills 100 %}{% else %}0{% endif %}%"></div></div>
+    <span class="level-value">{{ beginner_skills }}</span>
+   </div>
+   <div class="level-row">
+    <span class="level-name">Intermediate</span>
+    <div class="level-track"><div class="level-fill intermediate" style="width:{% if total_skills %}{% widthratio intermediate_skills total_skills 100 %}{% else %}0{% endif %}%"></div></div>
+    <span class="level-value">{{ intermediate_skills }}</span>
+   </div>
+   <div class="level-row">
+    <span class="level-name">Advanced</span>
+    <div class="level-track"><div class="level-fill advanced" style="width:{% if total_skills %}{% widthratio advanced_skills total_skills 100 %}{% else %}0{% endif %}%"></div></div>
+    <span class="level-value">{{ advanced_skills }}</span>
+   </div>
+  </div>
+ </div>
+
+</section>
+
+<div class="section-heading">
+ <h2>Explore Your Learning Tools</h2>
+ <span>YOUR CAREER TOOLKIT</span>
+</div>
+
+<section class="tools">
+
+ <a href="{% url 'skill_list' %}" class="tool">
+  <span class="tool-icon">💡</span>
+  <h3>My Skills</h3>
+  <p>Add, organize and manage your technical skills and proficiency levels.</p>
+  <strong>Explore Skills →</strong>
+ </a>
+
+ <a href="{% url 'dependency_list' %}" class="tool">
+  <span class="tool-icon">🔍</span>
+  <h3>Skill Dependency Graph</h3>
+  <p>Understand prerequisite relationships and the correct order to learn skills.</p>
+  <strong>Explore Dependencies →</strong>
+ </a>
+
+ <a href="{% url 'skill_gap_analyzer' %}" class="tool">
+  <span class="tool-icon">🎯</span>
+  <h3>Skill Gap Analyzer</h3>
+  <p>Discover missing skills by comparing your profile with career requirements.</p>
+  <strong>Analyze My Skills →</strong>
+ </a>
+
+ <a href="{% url 'career_comparison' %}" class="tool">
+  <span class="tool-icon">⚖️</span>
+  <h3>Career Comparison</h3>
+  <p>Compare career paths and understand the skills each role requires.</p>
+  <strong>Compare Careers →</strong>
+ </a>
+
+ <a href="{% url 'roadmap_list' %}" class="tool">
+  <span class="tool-icon">🛤️</span>
+  <h3>Learning Roadmap</h3>
+  <p>Create and follow structured learning plans for your career goals.</p>
+  <strong>Open Roadmap →</strong>
+ </a>
+
+ <a href="{% url 'progress_dashboard' %}" class="tool">
+  <span class="tool-icon">📊</span>
+  <h3>Progress Analytics</h3>
+  <p>Monitor your learning progress and track completed activities.</p>
+  <strong>View Analytics →</strong>
+ </a>
+
+</section>
+
+<section class="profile" id="profile">
+ <h2>♙ My Profile</h2>
+ <div class="profile-info">
+  <p><strong>Username:</strong> {{ request.user.username }}</p>
+  <p><strong>Email:</strong> {{ request.user.email|default:"Not provided" }}</p>
+ </div>
+ <a href="{% url 'logout' %}" class="logout">Logout from Account →</a>
+</section>
+
+<footer class="footer">
+ <strong>SkillGraph © 2026</strong><br>
+ Learn • Analyze • Grow
+</footer>
+
+</main>
+</div>
 </body>
 </html>

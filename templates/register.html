@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -5,60 +6,639 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SkillGraph | Create Account</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: #080b16;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 18px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: #713cff;
+            filter: blur(170px);
+            opacity: .17;
+            top: -170px;
+            left: -130px;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: #2764ff;
+            filter: blur(170px);
+            opacity: .13;
+            bottom: -170px;
+            right: -130px;
+            pointer-events: none;
+        }
+
+        .auth-wrapper {
+            width: 100%;
+            max-width: 1080px;
+            min-height: 690px;
+            display: grid;
+            grid-template-columns: 1fr .95fr;
+            background: rgba(17,24,43,.95);
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 30px 100px rgba(0,0,0,.45);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* LEFT PANEL */
+
+        .auth-left {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(145,92,255,.35), transparent 35%),
+                linear-gradient(145deg,#17152f,#171d3b 65%,#11172b);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-left::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 50%;
+            right: -130px;
+            bottom: -100px;
+            box-shadow:
+                0 0 0 35px rgba(255,255,255,.025),
+                0 0 0 70px rgba(255,255,255,.02);
+        }
+
+        .brand {
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand span {
+            color: #a78bfa;
+        }
+
+        .brand-tag {
+            margin-top: 8px;
+            color: #9da5c4;
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .left-content {
+            position: relative;
+            z-index: 1;
+            margin-top: 45px;
+        }
+
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            background: rgba(167,139,250,.12);
+            border: 1px solid rgba(167,139,250,.25);
+            border-radius: 30px;
+            color: #c4b5fd;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-badge span {
+            width: 7px;
+            height: 7px;
+            background: #a78bfa;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #a78bfa;
+        }
+
+        .left-content h1 {
+            font-size: clamp(34px,4vw,47px);
+            line-height: 1.2;
+            letter-spacing: -2px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .left-content h1 span {
+            background: linear-gradient(90deg,#c4b5fd,#818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .left-content p {
+            color: #a8b0cb;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 390px;
+        }
+
+        /* FEATURE CARDS */
+
+        .feature-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 35px;
+            max-width: 390px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 15px;
+            border: 1px solid rgba(255,255,255,.09);
+            background: rgba(255,255,255,.045);
+            border-radius: 12px;
+        }
+
+        .feature-icon {
+            width: 37px;
+            height: 37px;
+            border-radius: 10px;
+            background: rgba(167,139,250,.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        .feature-item p {
+            font-size: 12px;
+            font-weight: 700;
+            color: #e4e7f5;
+        }
+
+        .feature-item small {
+            display: block;
+            color: #8993b1;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .left-footer {
+            color: #737d9d;
+            font-size: 11px;
+            margin-top: 35px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* RIGHT PANEL */
+
+        .auth-right {
+            padding: 45px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: rgba(13,18,34,.65);
+        }
+
+        .form-label-top {
+            color: #a78bfa;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .auth-right h2 {
+            font-size: 31px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .auth-subtitle {
+            color: #8e98b5;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 27px;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            padding: 12px 14px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            background: rgba(239,68,68,.10);
+            border: 1px solid rgba(239,68,68,.25);
+            color: #fca5a5;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* FORM */
+
+        .auth-right form {
+            width: 100%;
+        }
+
+        .auth-right label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #dce1f2;
+            margin-bottom: 9px;
+        }
+
+        .input-box {
+            position: relative;
+            margin-bottom: 19px;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 49px;
+            padding: 0 15px;
+            background: #171f35;
+            border: 1px solid #29334e;
+            border-radius: 10px;
+            outline: none;
+            color: #fff;
+            font-family: inherit;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .input-box input::placeholder {
+            color: #69738f;
+        }
+
+        .input-box input:focus {
+            border-color: #9875ff;
+            background: #1a223b;
+            box-shadow: 0 0 0 4px rgba(139,92,246,.10);
+        }
+
+        /* PASSWORD */
+
+        .password-box input {
+            padding-right: 78px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 0;
+            right: 8px;
+            height: 49px;
+            width: 55px;
+            border: none;
+            background: transparent;
+            color: #a78bfa;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .toggle-password:hover {
+            color: #d8b4fe;
+        }
+
+        /* SUBMIT BUTTON */
+
+        .register-btn {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(100deg,#7048e8,#9369f5);
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: .3s;
+            box-shadow: 0 10px 25px rgba(112,72,232,.2);
+        }
+
+        .register-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(112,72,232,.35);
+        }
+
+        .register-btn span {
+            margin-left: 8px;
+            font-size: 17px;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #8992ad;
+            font-size: 12px;
+        }
+
+        .auth-footer a {
+            color: #b69aff;
+            text-decoration: none;
+            font-weight: 800;
+            margin-left: 4px;
+        }
+
+        .auth-footer a:hover {
+            color: #d8b4fe;
+            text-decoration: underline;
+        }
+
+        .security-note {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            color: #65708d;
+            font-size: 10px;
+            margin-top: 25px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .auth-wrapper {
+                max-width: 520px;
+                grid-template-columns: 1fr;
+            }
+
+            .auth-left {
+                padding: 35px;
+            }
+
+            .left-content {
+                margin-top: 35px;
+            }
+
+            .left-content h1 {
+                font-size: 35px;
+            }
+
+            .left-footer {
+                margin-top: 30px;
+            }
+
+            .auth-right {
+                padding: 40px 35px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .auth-wrapper {
+                border-radius: 17px;
+            }
+
+            .auth-left {
+                padding: 28px 23px;
+            }
+
+            .auth-right {
+                padding: 32px 23px;
+            }
+
+            .left-content h1 {
+                font-size: 30px;
+            }
+
+            .auth-right h2 {
+                font-size: 27px;
+            }
+        }
+    </style>
 </head>
-<body class="auth-page">
+
+<body>
 
 <div class="auth-wrapper">
 
-    <div class="auth-left">
-        <h1>SkillGraph<span>.</span></h1>
-        <h2>Build Skills.<br>Shape Your Future.</h2>
-        <p>Discover your skills, identify learning gaps and create your personalized learning journey.</p>
+    <!-- LEFT SECTION -->
 
-        <div class="learning-visual">
-            <div class="visual-circle">SG</div>
-            <div class="visual-text">Learn • Analyze • Grow</div>
+    <section class="auth-left">
+
+        <div>
+            <div class="brand">SkillGraph<span>.</span></div>
+            <div class="brand-tag">YOUR LEARNING ECOSYSTEM</div>
         </div>
 
-        <small>© 2026 SkillGraph. All rights reserved.</small>
-    </div>
+        <div class="left-content">
 
-    <div class="auth-right">
-        <h2>Create Account</h2>
-        <p class="auth-subtitle">Start your personalized learning journey today.</p>
+            <div class="welcome-badge">
+                <span></span>
+                START YOUR JOURNEY
+            </div>
+
+            <h1>Build Skills.<br>Shape Your <span>Future.</span></h1>
+
+            <p>
+                Create your SkillGraph account and take control
+                of your learning journey. Discover your strengths,
+                improve your skills and move closer to your dream career.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-item">
+                    <div class="feature-icon">✦</div>
+                    <div>
+                        <p>Skill Gap Analysis</p>
+                        <small>Discover what you need to learn</small>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">⌘</div>
+                    <div>
+                        <p>Personalized Roadmaps</p>
+                        <small>Follow a smarter learning path</small>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">↗</div>
+                    <div>
+                        <p>Career Growth</p>
+                        <small>Track your learning progress</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="left-footer">
+            © 2026 SkillGraph. All rights reserved.
+        </div>
+
+    </section>
+
+    <!-- RIGHT SECTION -->
+
+    <section class="auth-right">
+
+        <div class="form-label-top">CREATE YOUR ACCOUNT</div>
+
+        <h2>Join SkillGraph!</h2>
+
+        <p class="auth-subtitle">
+            Enter your details and start your personalized learning journey.
+        </p>
 
         {% if messages %}
             {% for message in messages %}
-                <p>{{ message }}</p>
+                <div class="message">{{ message }}</div>
             {% endfor %}
         {% endif %}
 
         <form method="POST">
+
             {% csrf_token %}
 
-            <label>Username</label>
-            <input type="text" name="username" placeholder="Enter your username" required>
+            <label for="username">Username</label>
 
-            <label>Email Address</label>
-            <input type="email" name="email" placeholder="Enter your email" required>
+            <div class="input-box">
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Choose a username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
 
-            <label>Password</label>
-            <input type="password" name="password" placeholder="Create password" required>
+            <label for="email">Email Address</label>
 
-            <label>Confirm Password</label>
-            <input type="password" name="confirm_password" placeholder="Confirm password" required>
+            <div class="input-box">
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+            </div>
 
-            <button type="submit">Create My Account →</button>
+            <label for="password">Password</label>
+
+            <div class="input-box password-box">
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a strong password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    onclick="togglePassword('password', this)">
+                    SHOW
+                </button>
+
+            </div>
+
+            <label for="confirm_password">Confirm Password</label>
+
+            <div class="input-box password-box">
+
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Enter password again"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    onclick="togglePassword('confirm_password', this)">
+                    SHOW
+                </button>
+
+            </div>
+
+            <button type="submit" class="register-btn">
+                Create My Account <span>→</span>
+            </button>
+
         </form>
 
         <p class="auth-footer">
             Already have an account?
             <a href="{% url 'login' %}">Login Now</a>
         </p>
-    </div>
+
+        <div class="security-note">
+            🔒 Your account details are securely submitted.
+        </div>
+
+    </section>
 
 </div>
+
+<script>
+    function togglePassword(inputId, button) {
+
+        const field = document.getElementById(inputId);
+
+        if (field.type === "password") {
+            field.type = "text";
+            button.textContent = "HIDE";
+        } else {
+            field.type = "password";
+            button.textContent = "SHOW";
+        }
+
+    }
+</script>
 
 </body>
 </html>

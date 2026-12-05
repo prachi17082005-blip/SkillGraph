@@ -5,8 +5,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>SkillGraph | Dependency Graph</title>
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -16,225 +22,407 @@
         }
 
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #f5f4fc;
-            color: #302b52;
+            font-family: 'Inter', sans-serif;
+            background: #080b18;
+            color: #f5f3ff;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 430px;
+            height: 430px;
+            background: rgba(124, 58, 237, .14);
+            filter: blur(120px);
+            top: -150px;
+            left: -100px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: rgba(37, 99, 235, .12);
+            filter: blur(120px);
+            bottom: -150px;
+            right: -100px;
+            z-index: -1;
+            pointer-events: none;
         }
 
         .dashboard-main {
-            max-width: 1200px;
+            max-width: 1250px;
             margin: auto;
-            padding: 35px 25px;
+            padding: 38px 25px 50px;
         }
+
+        /* Header */
 
         .dashboard-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            gap: 20px;
             margin-bottom: 30px;
         }
 
         .dashboard-header h2 {
             font-size: 27px;
-            color: #28234e;
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: -.7px;
         }
 
         .dashboard-header p {
-            color: #77758c;
-            margin-top: 6px;
+            color: #9299b5;
+            margin-top: 7px;
+            font-size: 14px;
         }
 
         .dashboard-header a {
-            color: #7047d7;
+            color: #c4b5fd;
             text-decoration: none;
+            font-size: 14px;
             font-weight: 600;
+            padding: 11px 17px;
+            background: rgba(124, 58, 237, .09);
+            border: 1px solid rgba(167, 139, 250, .25);
+            border-radius: 10px;
+            transition: .3s;
         }
 
+        .dashboard-header a:hover {
+            background: rgba(124, 58, 237, .2);
+            border-color: #8b5cf6;
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+
         .welcome-banner {
-            background: linear-gradient(120deg, #5940b8, #9470e9);
-            color: white;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #25134e, #30206d 55%, #173b72);
+            border: 1px solid rgba(167, 139, 250, .22);
             padding: 38px;
-            border-radius: 20px;
-            margin-bottom: 25px;
-            box-shadow: 0 12px 30px rgba(91, 65, 184, .16);
+            border-radius: 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .2);
+        }
+
+        .welcome-banner::after {
+            content: "◎";
+            position: absolute;
+            right: 50px;
+            top: -20px;
+            font-size: 180px;
+            color: rgba(255, 255, 255, .06);
+        }
+
+        .banner-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, .1);
+            border: 1px solid rgba(255, 255, 255, .15);
+            color: #ddd6fe;
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            margin-bottom: 16px;
         }
 
         .welcome-banner h1 {
-            font-size: 30px;
-            margin-bottom: 10px;
+            font-size: 31px;
+            color: #fff;
+            margin-bottom: 11px;
+            font-weight: 800;
         }
 
         .welcome-banner p {
-            color: #eee8ff;
+            color: #d4c9f8;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        /* Add Button */
+
+        .action-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 35px;
         }
 
         .add-dependency-btn {
             display: inline-block;
-            padding: 13px 23px;
-            background: #7047d7;
+            padding: 14px 23px;
+            background: linear-gradient(110deg, #7c3aed, #4f46e5);
             color: white;
             text-decoration: none;
-            border-radius: 10px;
-            font-weight: 600;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 7px 20px rgba(124, 58, 237, .25);
             transition: .3s;
         }
 
         .add-dependency-btn:hover {
-            background: #5633b2;
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(124, 58, 237, .4);
         }
+
+        /* Section Heading */
 
         .section-heading {
-            font-size: 22px;
-            margin: 32px 0 18px;
-            color: #302b52;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin: 35px 0 18px;
         }
 
+        .section-heading h2 {
+            font-size: 21px;
+            font-weight: 800;
+            color: #f8fafc;
+        }
+
+        .section-heading span {
+            font-size: 11px;
+            color: #a78bfa;
+            background: rgba(124, 58, 237, .12);
+            border: 1px solid rgba(167, 139, 250, .18);
+            padding: 7px 12px;
+            border-radius: 30px;
+        }
+
+        /* Graph Container */
+
         .graph-container {
-            background: white;
-            padding: 30px;
-            border-radius: 18px;
-            margin-top: 20px;
-            border: 1px solid #ece9f7;
-            box-shadow: 0 6px 22px rgba(44, 35, 90, .05);
+            background: rgba(19, 24, 45, .88);
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid rgba(148, 163, 184, .15);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .2);
+            backdrop-filter: blur(15px);
         }
 
         .graph-flow {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 22px;
+            gap: 24px;
             flex-wrap: wrap;
             padding: 25px 10px;
         }
 
+        /* Nodes */
+
         .graph-node {
-            min-width: 190px;
-            max-width: 240px;
+            position: relative;
+            width: 250px;
+            min-height: 190px;
             padding: 25px 20px;
             text-align: center;
-            background: linear-gradient(145deg, #f6f2ff, #eee9ff);
-            border: 1px solid #d9ccff;
-            border-radius: 16px;
-            color: #302b52;
-            box-shadow: 0 5px 15px rgba(112, 71, 215, .08);
+            background: linear-gradient(145deg, #1d2948, #131b32);
+            border: 1px solid #35436a;
+            border-radius: 17px;
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
             transition: .3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
         .graph-node:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 22px rgba(112, 71, 215, .15);
+            transform: translateY(-6px);
+            border-color: #8b5cf6;
+            box-shadow: 0 12px 30px rgba(124, 58, 237, .18);
+        }
+
+        .graph-node.prerequisite {
+            border-top: 3px solid #38bdf8;
+        }
+
+        .graph-node.next-skill {
+            border-top: 3px solid #a78bfa;
         }
 
         .node-icon {
-            width: 48px;
-            height: 48px;
+            width: 55px;
+            height: 55px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 14px;
-            background: white;
-            border-radius: 13px;
-            font-size: 23px;
+            margin: 0 auto 16px;
+            background: rgba(124, 58, 237, .15);
+            border: 1px solid rgba(167, 139, 250, .2);
+            border-radius: 15px;
+            font-size: 25px;
+        }
+
+        .prerequisite .node-icon {
+            background: rgba(56, 189, 248, .1);
+            border-color: rgba(56, 189, 248, .2);
         }
 
         .graph-node h3 {
             font-size: 18px;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             overflow-wrap: anywhere;
+            color: #f8fafc;
         }
 
         .graph-node small {
-            color: #8067c5;
-            font-weight: 600;
+            color: #a5b4d1;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-transform: uppercase;
         }
 
         .graph-arrow {
-            font-size: 35px;
-            color: #8059df;
+            font-size: 38px;
+            color: #a78bfa;
             font-weight: bold;
+            text-shadow: 0 0 15px rgba(167, 139, 250, .35);
         }
 
         .graph-description {
             text-align: center;
-            color: #77758c;
-            padding-bottom: 20px;
+            color: #9299b5;
+            padding: 0 15px 24px;
+            font-size: 13px;
+            line-height: 1.7;
         }
 
         .graph-divider {
             border: none;
-            border-top: 1px solid #eeeaf7;
-            margin: 10px 0;
+            border-top: 1px solid rgba(148, 163, 184, .14);
+            margin: 8px 0;
         }
 
+        /* Empty State */
+
+        .empty-graph {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-icon {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            background: rgba(124, 58, 237, .13);
+            border: 1px solid rgba(167, 139, 250, .2);
+            border-radius: 22px;
+            font-size: 32px;
+        }
+
+        .empty-graph h2 {
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .empty-graph p {
+            color: #9299b5;
+            margin-bottom: 25px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* Dependency Records */
+
         .dependency-card {
-            background: white;
-            padding: 24px;
-            border-radius: 15px;
+            background: rgba(19, 24, 45, .88);
+            padding: 25px;
+            border-radius: 16px;
             margin-top: 16px;
-            border: 1px solid #ece9f7;
-            border-left: 5px solid #8059df;
-            box-shadow: 0 5px 18px rgba(44, 35, 90, .05);
+            border: 1px solid rgba(148, 163, 184, .14);
+            border-left: 4px solid #8b5cf6;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .15);
             transition: .3s;
         }
 
         .dependency-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 9px 22px rgba(44, 35, 90, .09);
+            border-color: rgba(167, 139, 250, .4);
+            border-left-color: #a78bfa;
+            box-shadow: 0 12px 28px rgba(124, 58, 237, .1);
         }
 
         .dependency-card h3 {
-            font-size: 18px;
-            color: #302b52;
-            margin-bottom: 10px;
+            font-size: 16px;
+            color: #f8fafc;
+            margin-bottom: 11px;
             overflow-wrap: anywhere;
-        }
-
-        .dependency-card p {
-            color: #77758c;
             line-height: 1.6;
         }
 
-        .empty-graph {
-            text-align: center;
-            padding: 45px 20px;
-            color: #77758c;
+        .dependency-card p {
+            color: #9299b5;
+            line-height: 1.7;
+            font-size: 13px;
         }
 
-        .empty-graph h2 {
-            color: #302b52;
-            margin-bottom: 12px;
+        .record-label {
+            display: inline-block;
+            color: #c4b5fd;
+            background: rgba(124, 58, 237, .12);
+            border: 1px solid rgba(167, 139, 250, .17);
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 13px;
+            letter-spacing: .5px;
         }
 
-        .empty-graph p {
-            margin-bottom: 22px;
-        }
+        /* Footer */
 
         .dashboard-footer {
             text-align: center;
-            color: #89869d;
-            padding: 30px 10px 10px;
-            margin-top: 35px;
-            border-top: 1px solid #e9e6f2;
-            font-size: 14px;
+            color: #707b98;
+            padding: 28px 10px 10px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(148, 163, 184, .13);
+            font-size: 12px;
         }
 
-        @media(max-width: 600px) {
+        /* Responsive */
+
+        @media(max-width: 700px) {
             .dashboard-main {
-                padding: 22px 15px;
+                padding: 25px 15px 40px;
             }
 
             .dashboard-header {
                 align-items: flex-start;
+                flex-direction: column;
             }
 
             .welcome-banner {
-                padding: 27px 22px;
+                padding: 28px 22px;
             }
 
             .welcome-banner h1 {
-                font-size: 24px;
+                font-size: 25px;
+            }
+
+            .welcome-banner::after {
+                right: 5px;
+                font-size: 110px;
             }
 
             .graph-container {
@@ -242,16 +430,33 @@
             }
 
             .graph-flow {
+                flex-direction: column;
                 gap: 12px;
             }
 
             .graph-arrow {
                 transform: rotate(90deg);
+                font-size: 30px;
             }
 
             .graph-node {
                 width: 100%;
                 max-width: 100%;
+                min-height: 160px;
+            }
+
+            .action-row {
+                justify-content: stretch;
+            }
+
+            .add-dependency-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
             }
         }
     </style>
@@ -264,21 +469,34 @@
     <header class="dashboard-header">
         <div>
             <h2>Skill Dependency Graph</h2>
-            <p>Visualize your skill learning connections.</p>
+            <p>Visualize your skill learning connections and growth path.</p>
         </div>
-        <a href="{% url 'dashboard' %}">← Dashboard</a>
+
+        <a href="{% url 'dashboard' %}">← Back to Dashboard</a>
     </header>
 
-    <div class="welcome-banner">
+    <section class="welcome-banner">
+        <span class="banner-tag">INTERACTIVE LEARNING NETWORK</span>
+
         <h1>Explore Your Skill Network</h1>
-        <p>Understand which skill you should learn first and build your learning path.</p>
+
+        <p>
+            Discover how different technical skills connect with each other.
+            Understand prerequisites and build a smarter learning journey
+            with SkillGraph.
+        </p>
+    </section>
+
+    <div class="action-row">
+        <a href="{% url 'add_dependency' %}" class="add-dependency-btn">
+            + Add New Dependency
+        </a>
     </div>
 
-    <a href="{% url 'add_dependency' %}" class="add-dependency-btn">
-        + Add Dependency
-    </a>
-
-    <h2 class="section-heading">Visual Skill Graph</h2>
+    <div class="section-heading">
+        <h2>Visual Skill Graph</h2>
+        <span>LEARNING CONNECTIONS</span>
+    </div>
 
     <div class="graph-container">
 
@@ -288,17 +506,21 @@
 
                 <div class="graph-flow">
 
-                    <div class="graph-node">
+                    <div class="graph-node prerequisite">
                         <div class="node-icon">📘</div>
+
                         <h3>{{ item.prerequisite.skill_name }}</h3>
+
                         <small>Prerequisite Skill</small>
                     </div>
 
                     <div class="graph-arrow">→</div>
 
-                    <div class="graph-node">
+                    <div class="graph-node next-skill">
                         <div class="node-icon">🚀</div>
+
                         <h3>{{ item.skill.skill_name }}</h3>
+
                         <small>Next Skill</small>
                     </div>
 
@@ -317,37 +539,54 @@
         {% else %}
 
             <div class="empty-graph">
-                <h2>📊 No Skill Connections Yet</h2>
-                <p>Add your first skill dependency to create your learning graph.</p>
-                <a href="{% url 'add_dependency' %}"
-                   class="add-dependency-btn">
-                    Create First Connection
+
+                <div class="empty-icon">📊</div>
+
+                <h2>No Skill Connections Yet</h2>
+
+                <p>
+                    Your learning graph is waiting to be created.
+                    Add your first dependency to visualize how skills
+                    connect with each other.
+                </p>
+
+                <a href="{% url 'add_dependency' %}" class="add-dependency-btn">
+                    Create First Connection →
                 </a>
+
             </div>
 
         {% endif %}
 
     </div>
 
-    <h2 class="section-heading">Your Dependency Records</h2>
+    <div class="section-heading">
+        <h2>Your Dependency Records</h2>
+        <span>YOUR SKILL DATA</span>
+    </div>
 
     {% for item in dependencies %}
 
         <div class="dependency-card">
+
+            <span class="record-label">SKILL CONNECTION</span>
+
             <h3>
                 {{ item.prerequisite.skill_name }}
-                → {{ item.skill.skill_name }}
+                <span style="color:#a78bfa;">→</span>
+                {{ item.skill.skill_name }}
             </h3>
 
             <p>
                 {{ item.description|default:"Skill learning connection" }}
             </p>
+
         </div>
 
     {% empty %}
 
         <div class="dependency-card">
-            <p>No dependency records available.</p>
+            <p>No dependency records available. Add a dependency to get started.</p>
         </div>
 
     {% endfor %}

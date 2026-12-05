@@ -17,14 +17,15 @@
 
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
-            background: #f5f4fc;
-            color: #302b52;
+            background: #080b18;
+            color: #f4f2ff;
+            min-height: 100vh;
         }
 
         .dashboard-main {
-            max-width: 1100px;
+            max-width: 1050px;
             margin: auto;
-            padding: 35px 25px;
+            padding: 35px 22px;
         }
 
         .dashboard-header {
@@ -32,32 +33,34 @@
             justify-content: space-between;
             align-items: center;
             gap: 15px;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
         }
 
         .dashboard-header h2 {
-            font-size: 27px;
-            color: #28234e;
+            font-size: 25px;
         }
 
         .dashboard-header p {
-            color: #77758c;
-            margin-top: 6px;
+            color: #999bb7;
+            margin-top: 7px;
+        }
+
+        a {
+            text-decoration: none;
         }
 
         .dashboard-header a {
-            color: #7047d7;
-            text-decoration: none;
+            color: #b9a2ff;
             font-weight: 600;
         }
 
         .welcome-banner {
-            background: linear-gradient(120deg, #5940b8, #9470e9);
-            color: white;
-            padding: 35px;
+            padding: 32px;
             border-radius: 20px;
-            margin-bottom: 28px;
-            box-shadow: 0 12px 30px rgba(91, 65, 184, .16);
+            margin-bottom: 25px;
+            background: linear-gradient(120deg, #30206f, #5636a7, #244b91);
+            border: 1px solid #6852b5;
+            box-shadow: 0 15px 40px rgba(80, 50, 180, .2);
         }
 
         .welcome-banner h1 {
@@ -66,28 +69,27 @@
         }
 
         .welcome-banner p {
-            color: #eee8ff;
-            line-height: 1.6;
+            color: #e0d9ff;
+            line-height: 1.7;
         }
 
         .dependency-form {
             max-width: 750px;
-            margin: 0 auto;
+            margin: auto;
             padding: 35px;
-            background: white;
-            border-radius: 18px;
-            border: 1px solid #ece9f7;
-            box-shadow: 0 8px 28px rgba(44, 35, 90, .06);
+            background: #111629;
+            border: 1px solid #282e49;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .2);
         }
 
         .dependency-form h2 {
             font-size: 23px;
-            color: #302b52;
             margin-bottom: 9px;
         }
 
         .form-description {
-            color: #858198;
+            color: #999bb7;
             font-size: 14px;
             margin-bottom: 28px;
             line-height: 1.6;
@@ -99,36 +101,34 @@
 
         .form-group label {
             display: block;
-            margin-bottom: 9px;
+            margin-bottom: 10px;
             font-weight: 600;
-            color: #393454;
+            color: #e4ddff;
         }
 
-        .form-group input,
         .form-group select,
         .form-group textarea {
             width: 100%;
             padding: 14px 15px;
-            border: 1px solid #dedbea;
-            border-radius: 10px;
+            border: 1px solid #343b5b;
+            border-radius: 11px;
             font-size: 15px;
             font-family: inherit;
             outline: none;
-            background: white;
-            color: #302b52;
+            background: #0b1021;
+            color: #f4f2ff;
             transition: .3s;
         }
 
-        .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
-            border-color: #8059df;
-            box-shadow: 0 0 0 3px rgba(112, 71, 215, .10);
+            border-color: #9875ff;
+            box-shadow: 0 0 0 3px rgba(142, 103, 255, .15);
         }
 
-        .form-group input::placeholder,
-        .form-group textarea::placeholder {
-            color: #aaa7b8;
+        .form-group select option {
+            background: #111629;
+            color: white;
         }
 
         .form-group textarea {
@@ -138,16 +138,17 @@
 
         .form-group small {
             display: block;
-            margin-top: 7px;
-            color: #9995aa;
+            margin-top: 8px;
+            color: #858ba8;
             font-size: 12px;
         }
 
         .messages {
             padding: 13px 16px;
-            background: #f0ebff;
-            color: #6042b4;
-            border-radius: 9px;
+            background: #292044;
+            color: #d5c4ff;
+            border: 1px solid #57418a;
+            border-radius: 10px;
             margin-bottom: 18px;
             font-size: 14px;
         }
@@ -161,43 +162,42 @@
         }
 
         .submit-btn {
-            background: #7047d7;
+            background: linear-gradient(120deg, #7954e8, #a06aff);
             color: white;
-            padding: 13px 24px;
+            padding: 14px 25px;
             border: none;
             border-radius: 10px;
             cursor: pointer;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 15px;
             transition: .3s;
         }
 
         .submit-btn:hover {
-            background: #5633b2;
             transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(128, 83, 240, .3);
         }
 
         .back-link {
             display: inline-block;
-            background: #f0ebff;
-            color: #7047d7;
-            padding: 13px 22px;
+            background: #202741;
+            color: #c5b6ff;
+            padding: 14px 22px;
             border-radius: 10px;
-            text-decoration: none;
             font-weight: 600;
         }
 
         .back-link:hover {
-            background: #e5dcff;
+            background: #2b3455;
         }
 
         .dashboard-footer {
             text-align: center;
-            color: #89869d;
+            color: #777e9d;
             padding: 30px 10px 10px;
             margin-top: 35px;
-            border-top: 1px solid #e9e6f2;
-            font-size: 14px;
+            border-top: 1px solid #242a42;
+            font-size: 13px;
         }
 
         @media(max-width: 600px) {
@@ -207,10 +207,11 @@
 
             .dashboard-header {
                 align-items: flex-start;
+                flex-direction: column;
             }
 
             .welcome-banner {
-                padding: 27px 22px;
+                padding: 25px 20px;
             }
 
             .welcome-banner h1 {
@@ -222,8 +223,8 @@
             }
 
             .form-actions {
-                align-items: stretch;
                 flex-direction: column;
+                align-items: stretch;
             }
 
             .submit-btn,
@@ -257,7 +258,7 @@
 
         <h2>Create Skill Connection</h2>
         <p class="form-description">
-            Choose an existing skill or type a skill name manually to create a learning connection.
+            Select two skills from your saved skill profile to create a learning connection.
         </p>
 
         {% if messages %}
@@ -272,14 +273,15 @@
             <div class="form-group">
                 <label for="prerequisite">First Skill (Prerequisite)</label>
 
-                <input
-                    type="text"
-                    id="prerequisite"
-                    name="prerequisite"
-                    list="skill-options"
-                    placeholder="Select or type a skill name"
-                    required
-                >
+                <select id="prerequisite" name="prerequisite" required>
+                    <option value="">-- Select First Skill --</option>
+
+                    {% for skill in skills %}
+                        <option value="{{ skill.id }}">
+                            {{ skill.skill_name }}
+                        </option>
+                    {% endfor %}
+                </select>
 
                 <small>Choose the skill you should learn first.</small>
             </div>
@@ -287,23 +289,18 @@
             <div class="form-group">
                 <label for="skill">Next Skill</label>
 
-                <input
-                    type="text"
-                    id="skill"
-                    name="skill"
-                    list="skill-options"
-                    placeholder="Select or type a skill name"
-                    required
-                >
+                <select id="skill" name="skill" required>
+                    <option value="">-- Select Next Skill --</option>
+
+                    {% for skill in skills %}
+                        <option value="{{ skill.id }}">
+                            {{ skill.skill_name }}
+                        </option>
+                    {% endfor %}
+                </select>
 
                 <small>Choose the skill that depends on the first skill.</small>
             </div>
-
-            <datalist id="skill-options">
-                {% for skill in skills %}
-                    <option value="{{ skill.skill_name }}">
-                {% endfor %}
-            </datalist>
 
             <div class="form-group">
                 <label for="description">Description</label>
@@ -314,6 +311,7 @@
                     rows="4"
                     placeholder="Example: Learn HTML before CSS"
                 ></textarea>
+
                 <small>Explain why these two skills are connected.</small>
             </div>
 
@@ -338,3 +336,4 @@
 
 </body>
 </html>
+

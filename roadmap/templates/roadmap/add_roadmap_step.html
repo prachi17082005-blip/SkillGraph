@@ -8,280 +8,375 @@
     <title>SkillGraph | Add Learning Step</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
         body.dashboard-page {
-            margin: 0;
-            background: #f6f7ff;
-            font-family: Arial, sans-serif;
-            color: #25234a;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: #f1f0ff;
+            background:
+                radial-gradient(ellipse at 15% 10%, rgba(110, 75, 220, .19), transparent 40%),
+                radial-gradient(ellipse at 90% 80%, rgba(47, 91, 190, .13), transparent 40%),
+                #090b16;
         }
 
         .dashboard-main {
-            max-width: 1200px;
+            max-width: 1250px;
             margin: auto;
-            padding: 30px 25px;
+            padding: 35px 28px;
         }
 
         .dashboard-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            gap: 18px;
             flex-wrap: wrap;
-            margin-bottom: 25px;
+            margin-bottom: 28px;
         }
 
         .dashboard-header h2 {
-            margin: 0 0 8px;
-            color: #292568;
             font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 8px;
         }
 
         .dashboard-header p {
-            margin: 0;
-            color: #777;
+            color: #9295ad;
+            font-size: 14px;
         }
 
         .dashboard-header a {
             text-decoration: none;
-            color: #6256db;
+            color: #d6ccff;
+            font-size: 13px;
             font-weight: 600;
-            background: white;
-            padding: 11px 17px;
-            border-radius: 9px;
-            border: 1px solid #e5e3fa;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(167, 139, 250, .3);
+            background: rgba(139, 92, 246, .09);
+            transition: .25s;
         }
 
         .dashboard-header a:hover {
-            background: #6256db;
+            background: #7652dc;
             color: white;
+            transform: translateY(-2px);
         }
 
         .welcome-banner {
-            background: linear-gradient(120deg, #5145cd, #8275ef);
-            color: white;
-            padding: 32px;
-            border-radius: 18px;
-            margin-bottom: 28px;
-            box-shadow: 0 8px 25px rgba(81,69,205,.16);
+            position: relative;
+            overflow: hidden;
+            padding: 36px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            background: linear-gradient(115deg, #392477, #5940b5 55%, #3158a8);
+            border: 1px solid rgba(196, 181, 253, .2);
+            box-shadow: 0 15px 45px rgba(63, 45, 145, .22);
+        }
+
+        .welcome-banner::after {
+            content: "✦";
+            position: absolute;
+            right: 65px;
+            top: -40px;
+            font-size: 190px;
+            color: rgba(255,255,255,.07);
+            transform: rotate(15deg);
+        }
+
+        .banner-tag {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.13);
+            color: #e6ddff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            margin-bottom: 17px;
         }
 
         .welcome-banner h1 {
-            margin: 0 0 10px;
-            font-size: 27px;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
         }
 
         .welcome-banner p {
-            margin: 0;
-            color: #eeedff;
-            line-height: 1.6;
+            max-width: 600px;
+            color: #e2dcff;
+            line-height: 1.8;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
         }
 
         .step-form-card {
-            max-width: 780px;
-            margin: 30px auto;
+            max-width: 850px;
+            margin: 35px auto;
             padding: 38px;
-            background: white;
-            border: 1px solid #ecebfa;
-            border-radius: 20px;
-            box-shadow: 0 8px 30px rgba(40,40,100,.07);
+            background: linear-gradient(145deg, rgba(24, 27, 48, .97), rgba(16, 19, 36, .97));
+            border: 1px solid rgba(151, 130, 232, .2);
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.3);
         }
 
         .roadmap-info {
-            padding: 20px;
-            background: #f6f4ff;
-            border: 1px solid #e9e5ff;
-            border-radius: 13px;
-            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+            padding: 23px;
+            background: linear-gradient(120deg, rgba(104, 75, 190, .18), rgba(55, 94, 172, .13));
+            border: 1px solid rgba(167, 139, 250, .25);
+            border-radius: 14px;
+            margin-bottom: 30px;
+        }
+
+        .info-label {
+            display: block;
+            color: #a99af0;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 11px;
         }
 
         .roadmap-info h2 {
-            color: #292568;
-            margin: 0 0 9px;
+            color: #f0eaff;
+            margin-bottom: 10px;
             font-size: 21px;
+            font-weight: 800;
         }
 
         .roadmap-info p {
-            color: #77758d;
-            margin: 0;
-            font-size: 14px;
+            color: #aaa9c5;
+            font-size: 13px;
         }
 
         .form-heading {
             display: flex;
             align-items: center;
-            gap: 13px;
-            margin-bottom: 25px;
+            gap: 16px;
+            margin-bottom: 30px;
+            padding-bottom: 23px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
         }
 
         .form-icon {
-            width: 50px;
-            height: 50px;
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #efedff;
-            border-radius: 14px;
-            font-size: 24px;
+            background: linear-gradient(135deg, #6545c9, #3974ca);
+            border-radius: 15px;
+            font-size: 26px;
+            box-shadow: 0 8px 22px rgba(103, 69, 201, .25);
         }
 
         .form-heading h3 {
-            margin: 0 0 6px;
-            color: #292568;
-            font-size: 20px;
+            margin-bottom: 7px;
+            color: #f0efff;
+            font-size: 21px;
+            font-weight: 800;
         }
 
         .form-heading p {
-            margin: 0;
-            color: #85839a;
+            color: #9295ad;
             font-size: 13px;
         }
 
         .form-group {
-            margin-bottom: 23px;
+            margin-bottom: 25px;
         }
 
         .form-group label {
             display: block;
             font-weight: 600;
-            color: #38345f;
-            margin-bottom: 9px;
-            font-size: 14px;
+            color: #dedcf0;
+            margin-bottom: 11px;
+            font-size: 13px;
         }
 
         .required {
-            color: #e05272;
+            color: #fb7185;
         }
 
         .form-group input,
         .form-group select,
         .form-group textarea {
             width: 100%;
-            padding: 15px;
-            border: 1px solid #e0e0ef;
+            padding: 15px 17px;
+            border: 1px solid #343752;
             border-radius: 11px;
-            background: #fafaff;
-            font-size: 15px;
-            color: #333;
-            font-family: Arial, sans-serif;
-            transition: .2s;
+            background: #101326;
+            color: #f4f2ff;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: .25s;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #15182e;
+            color: #f4f2ff;
         }
 
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
             outline: none;
-            border-color: #6256db;
-            background: white;
-            box-shadow: 0 0 0 3px rgba(98,86,219,.10);
+            border-color: #9474f5;
+            background: #15182e;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, .12);
         }
 
         .form-group textarea {
-            min-height: 120px;
+            min-height: 135px;
             resize: vertical;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         .form-group input::placeholder,
         .form-group textarea::placeholder {
-            color: #aaa8bb;
+            color: #656982;
         }
 
         .form-hint {
             display: block;
-            margin-top: 7px;
-            color: #9694a8;
-            font-size: 12px;
+            margin-top: 9px;
+            color: #777c99;
+            font-size: 11px;
         }
 
         .form-message {
-            background: #f0f9f2;
-            color: #24713b;
-            border: 1px solid #d5eedb;
-            padding: 13px 15px;
-            border-radius: 9px;
-            margin-bottom: 15px;
-            font-size: 14px;
+            background: rgba(34, 160, 100, .12);
+            color: #8ce5b2;
+            border: 1px solid rgba(74, 222, 128, .22);
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 13px;
         }
 
         .form-actions {
             display: flex;
             gap: 13px;
             flex-wrap: wrap;
-            margin-top: 30px;
-            padding-top: 23px;
-            border-top: 1px solid #eeeef6;
+            margin-top: 32px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,.08);
         }
 
         .submit-btn {
             border: none;
-            padding: 14px 23px;
-            border-radius: 10px;
-            background: linear-gradient(120deg, #5145cd, #7669e8);
+            padding: 15px 25px;
+            border-radius: 11px;
+            background: linear-gradient(110deg, #7651df, #5279e5);
             color: white;
-            font-size: 15px;
-            font-weight: 600;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
             cursor: pointer;
-            transition: .2s;
+            transition: .25s;
+            box-shadow: 0 7px 20px rgba(103, 80, 220, .2);
         }
 
         .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 7px 18px rgba(81,69,205,.25);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(103, 80, 220, .35);
         }
 
         .cancel-link {
-            display: inline-block;
-            padding: 14px 22px;
-            border-radius: 10px;
-            background: #f1f1f8;
-            color: #55536b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 24px;
+            border-radius: 11px;
+            background: #20233b;
+            border: 1px solid #353953;
+            color: #c2c3d8;
             text-decoration: none;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 13px;
+            transition: .25s;
         }
 
         .cancel-link:hover {
-            background: #e7e6f4;
+            background: #2b2f4b;
+            color: white;
+            border-color: #7770b6;
         }
 
         .dashboard-footer {
             text-align: center;
             padding: 25px 10px;
-            margin-top: 35px;
-            color: #77758c;
+            margin-top: 45px;
+            color: #a5a5bf;
             font-size: 13px;
-            border-top: 1px solid #e9e8f4;
+            border-top: 1px solid rgba(255,255,255,.08);
         }
 
         .dashboard-footer p {
-            margin: 7px 0 0;
-            color: #9997aa;
+            margin-top: 8px;
+            color: #686d89;
+            font-size: 11px;
+            letter-spacing: 1px;
         }
 
         @media (max-width: 600px) {
             .dashboard-main {
-                padding: 20px 14px;
+                padding: 22px 14px;
             }
 
             .step-form-card {
-                padding: 23px 18px;
+                padding: 25px 19px;
+                margin: 22px auto;
             }
 
             .welcome-banner {
-                padding: 25px 20px;
+                padding: 27px 21px;
             }
 
             .welcome-banner h1 {
-                font-size: 22px;
+                font-size: 23px;
+            }
+
+            .welcome-banner::after {
+                right: 5px;
+                font-size: 120px;
             }
 
             .dashboard-header h2 {
                 font-size: 21px;
+            }
+
+            .form-heading {
+                align-items: flex-start;
+            }
+
+            .form-heading h3 {
+                font-size: 19px;
+            }
+
+            .roadmap-info h2 {
+                font-size: 18px;
+                overflow-wrap: anywhere;
             }
 
             .form-actions {
@@ -304,20 +399,22 @@
     <header class="dashboard-header">
         <div>
             <h2>Add Learning Step</h2>
-            <p>Add a new skill to your learning journey.</p>
+            <p>Turn your career goal into practical learning milestones.</p>
         </div>
 
         <a href="{% url 'roadmap_list' %}">← Back to Roadmaps</a>
     </header>
 
     <section class="welcome-banner">
-        <h1>📚 Build Your Skills</h1>
-        <p>Break your career goal into manageable learning steps.</p>
+        <span class="banner-tag">YOUR LEARNING JOURNEY</span>
+        <h1>📚 One Skill at a Time</h1>
+        <p>Build a structured learning journey by adding skills, setting difficulty levels, and choosing realistic timelines for your career goal.</p>
     </section>
 
     <section class="step-form-card">
 
         <div class="roadmap-info">
+            <span class="info-label">CURRENT LEARNING ROADMAP</span>
             <h2>{{ roadmap.title }}</h2>
             <p>Career Goal: {{ roadmap.career_goal }}</p>
         </div>
@@ -326,7 +423,7 @@
             <div class="form-icon">🎯</div>
             <div>
                 <h3>Learning Step Details</h3>
-                <p>Add the skill and define your learning schedule.</p>
+                <p>Define the skill you want to master and your learning schedule.</p>
             </div>
         </div>
 
@@ -348,7 +445,7 @@
                     placeholder="Example: Python Programming"
                     maxlength="150"
                     required>
-                <span class="form-hint">Enter the skill you want to learn.</span>
+                <span class="form-hint">Enter the technical or professional skill you want to learn.</span>
             </div>
 
             <div class="form-group">
@@ -356,8 +453,8 @@
                 <textarea
                     id="description"
                     name="description"
-                    placeholder="What will you learn in this step?"></textarea>
-                <span class="form-hint">Describe the topics or activities included in this step.</span>
+                    placeholder="Example: Learn Python basics, variables, loops, functions, OOP and practical projects..."></textarea>
+                <span class="form-hint">Mention the topics, concepts, or activities included in this step.</span>
             </div>
 
             <div class="form-group">
@@ -367,6 +464,7 @@
                     <option value="Intermediate">Intermediate</option>
                     <option value="Advanced">Advanced</option>
                 </select>
+                <span class="form-hint">Choose the difficulty level for this learning step.</span>
             </div>
 
             <div class="form-group">
@@ -379,7 +477,7 @@
                     max="365"
                     value="7"
                     required>
-                <span class="form-hint">Choose how many days you need to complete this skill.</span>
+                <span class="form-hint">Set a realistic number of days to complete this skill.</span>
             </div>
 
             <div class="form-actions">
@@ -398,7 +496,7 @@
 
     <footer class="dashboard-footer">
         SkillGraph © 2026
-        <p>Learn • Analyze • Grow</p>
+        <p>LEARN • ANALYZE • GROW</p>
     </footer>
 
 </div>

@@ -5,7 +5,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkillGraph | Skill Gap Analyzer</title>
+    <title>SkillGraph | Smart Skill Gap Analyzer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -15,184 +19,269 @@
         }
 
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #f6f5fc;
-            color: #252344;
+            font-family: 'Inter', sans-serif;
+            background: #080b18;
+            color: #f4f2ff;
+            min-height: 100vh;
         }
 
         .main {
-            max-width: 1150px;
+            max-width: 1180px;
             margin: auto;
-            padding: 35px 22px 55px;
+            padding: 35px 22px 60px;
         }
 
         .back-link {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             margin-bottom: 25px;
-            color: #6546d8;
+            color: #b6a2ff;
             text-decoration: none;
-            font-weight: 650;
-            transition: .2s;
+            font-weight: 600;
+            font-size: 14px;
+            transition: .25s;
         }
 
         .back-link:hover {
-            color: #4325ad;
-            transform: translateX(-3px);
+            color: white;
+            transform: translateX(-4px);
         }
 
         .hero {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(125deg, #39228f, #6546d8, #8b5cf6);
-            color: white;
-            padding: 42px;
-            border-radius: 22px;
+            padding: 43px;
+            border-radius: 23px;
             margin-bottom: 28px;
-            box-shadow: 0 12px 30px rgba(91, 63, 190, .18);
+            background: linear-gradient(120deg, #25165e, #48308d, #183b76);
+            border: 1px solid #54439a;
+            box-shadow: 0 18px 45px rgba(58, 37, 133, .22);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 40px solid rgba(255,255,255,.045);
+            border-radius: 50%;
+            right: -65px;
+            top: -130px;
         }
 
         .hero::after {
             content: "";
             position: absolute;
-            width: 230px;
-            height: 230px;
-            border: 35px solid rgba(255,255,255,.08);
-            border-radius: 50%;
-            right: -55px;
-            top: -85px;
+            width: 150px;
+            height: 150px;
+            background: rgba(154, 119, 255, .12);
+            filter: blur(45px);
+            right: 130px;
+            bottom: -70px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 8px 13px;
+            border: 1px solid rgba(255,255,255,.2);
+            background: rgba(255,255,255,.08);
+            border-radius: 30px;
+            font-size: 11px;
+            letter-spacing: 1.3px;
+            font-weight: 700;
+            color: #ded5ff;
+            margin-bottom: 19px;
         }
 
         .hero h1 {
-            font-size: 31px;
+            font-size: 32px;
             margin-bottom: 13px;
-            position: relative;
-            z-index: 1;
+            font-weight: 800;
         }
 
         .hero p {
-            max-width: 680px;
+            max-width: 690px;
             line-height: 1.8;
-            color: #e9e4ff;
-            position: relative;
-            z-index: 1;
+            color: #ded9f9;
+            font-size: 14px;
         }
 
         .card {
-            background: white;
+            background: #111629;
             padding: 30px;
-            border-radius: 18px;
-            margin-bottom: 26px;
-            border: 1px solid #eeebfa;
-            box-shadow: 0 7px 25px rgba(43, 32, 92, .045);
+            border-radius: 19px;
+            margin-bottom: 25px;
+            border: 1px solid #282f4c;
+            box-shadow: 0 12px 35px rgba(0,0,0,.13);
         }
 
         .card h2 {
             font-size: 21px;
-            margin-bottom: 12px;
-            color: #29234d;
+            margin-bottom: 11px;
+            color: #f0edff;
         }
 
         .description {
-            color: #77748e;
-            margin-bottom: 22px;
+            color: #999fb9;
+            margin-bottom: 23px;
             line-height: 1.7;
-            font-size: 14px;
+            font-size: 13px;
+        }
+
+        .section-label {
+            color: #a995ff;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            margin-bottom: 10px;
         }
 
         select {
             width: 100%;
             padding: 15px;
-            border: 1px solid #ded9f0;
+            border: 1px solid #343b5b;
             border-radius: 11px;
-            font-size: 15px;
+            font-size: 14px;
             margin-bottom: 20px;
-            background: #fcfbff;
-            color: #373151;
+            background: #0b1021;
+            color: #f4f2ff;
             outline: none;
-            transition: .2s;
+            transition: .25s;
         }
 
         select:focus {
-            border-color: #7654e8;
-            box-shadow: 0 0 0 3px rgba(118,84,232,.12);
+            border-color: #9875ff;
+            box-shadow: 0 0 0 3px rgba(142,103,255,.15);
+        }
+
+        select option {
+            background: #111629;
+            color: white;
         }
 
         .btn {
-            display: inline-block;
-            background: linear-gradient(110deg, #6242d5, #8158ed);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: linear-gradient(110deg, #7954e8, #a06aff);
             color: white;
             border: none;
-            padding: 14px 25px;
+            padding: 14px 24px;
             border-radius: 10px;
-            font-size: 14px;
-            font-weight: 650;
+            font-size: 13px;
+            font-weight: 700;
             cursor: pointer;
             text-decoration: none;
             transition: .25s;
-            box-shadow: 0 5px 14px rgba(98,66,213,.18);
+            box-shadow: 0 7px 20px rgba(98,66,213,.2);
         }
 
         .btn:hover {
-            background: linear-gradient(110deg, #4d2dbb, #7045dd);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(128,83,240,.3);
         }
 
         .stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin-top: 22px;
+            gap: 17px;
+            margin-top: 23px;
         }
 
         .stat {
-            background: #faf9ff;
-            border: 1px solid #eeeafd;
+            position: relative;
+            overflow: hidden;
+            background: #0c1225;
+            border: 1px solid #2c3554;
             padding: 25px 18px;
             border-radius: 15px;
-            text-align: center;
-            transition: .2s;
+            transition: .25s;
         }
 
         .stat:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 7px 18px rgba(65,45,130,.07);
+            transform: translateY(-4px);
+            border-color: #8061d8;
+        }
+
+        .stat-icon {
+            font-size: 19px;
+            margin-bottom: 15px;
         }
 
         .stat h3 {
-            color: #6947d9;
-            font-size: 32px;
+            color: #b69bff;
+            font-size: 31px;
             margin-bottom: 8px;
+            font-weight: 800;
         }
 
         .stat p {
-            color: #77748e;
+            color: #969db8;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .progress-section {
+            margin-top: 30px;
+            padding: 23px;
+            background: #0b1122;
+            border: 1px solid #29314e;
+            border-radius: 15px;
+        }
+
+        .progress-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
             font-size: 13px;
-            font-weight: 550;
+            font-weight: 650;
+        }
+
+        .progress-heading span:last-child {
+            color: #b69bff;
         }
 
         .progress-track {
             width: 100%;
-            height: 14px;
-            background: #ece9f7;
+            height: 13px;
+            background: #252c47;
             border-radius: 20px;
             overflow: hidden;
-            margin-top: 15px;
         }
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #6242d5, #a17bf8);
+            background: linear-gradient(90deg, #6544d8, #a27aff);
             border-radius: 20px;
-            transition: width .5s ease;
+            transition: width .7s ease;
         }
 
         .score {
-            font-size: 43px;
-            font-weight: 750;
-            color: #6545d5;
-            margin-top: 12px;
+            font-size: 42px;
+            font-weight: 800;
+            color: #b69bff;
+            margin-top: 20px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 8px 13px;
+            border-radius: 30px;
+            background: #272044;
+            border: 1px solid #514080;
+            color: #d3c3ff;
+            font-size: 12px;
+            font-weight: 700;
         }
 
         .skill-grid {
@@ -202,94 +291,105 @@
         }
 
         .skill-box {
-            background: white;
-            border: 1px solid #eeebfa;
+            background: #111629;
+            border: 1px solid #292f4c;
             border-radius: 18px;
             padding: 27px;
-            box-shadow: 0 7px 25px rgba(43,32,92,.045);
+            box-shadow: 0 10px 30px rgba(0,0,0,.12);
         }
 
         .skill-box h2 {
             font-size: 19px;
             margin-bottom: 10px;
-            color: #302951;
         }
 
         .skill-box p {
-            color: #77748e;
-            font-size: 14px;
+            color: #999fb9;
+            font-size: 13px;
             line-height: 1.7;
             margin-bottom: 20px;
         }
 
         .skill-item {
-            display: block;
-            padding: 13px 15px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 14px 15px;
             margin-bottom: 11px;
             border-radius: 10px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
         }
 
         .matched {
-            background: #edfbf4;
-            color: #08764c;
-            border: 1px solid #c8f0dc;
+            background: rgba(16,185,129,.08);
+            color: #71e5b8;
+            border: 1px solid rgba(16,185,129,.22);
         }
 
         .missing {
-            background: #fff6ed;
-            color: #bd5b17;
-            border: 1px solid #ffe1c5;
+            background: rgba(245,158,11,.08);
+            color: #ffc27b;
+            border: 1px solid rgba(245,158,11,.22);
         }
 
         .recommendation {
-            padding: 17px;
-            border: 1px solid #eeeafd;
+            padding: 18px;
+            border: 1px solid #303654;
             border-radius: 12px;
             margin-bottom: 13px;
-            background: #fcfbff;
-            transition: .2s;
+            background: #0c1225;
+            transition: .25s;
         }
 
         .recommendation:hover {
-            border-color: #cfc3f8;
-            transform: translateX(3px);
+            border-color: #8061d8;
+            transform: translateX(4px);
         }
 
         .recommendation strong {
-            color: #342b58;
-            font-size: 15px;
+            color: #f0edff;
+            font-size: 14px;
         }
 
         .importance {
             display: inline-block;
-            margin-top: 9px;
+            margin-top: 10px;
             padding: 6px 11px;
             border-radius: 20px;
-            background: #eee9ff;
-            color: #6845ce;
-            font-size: 12px;
-            font-weight: 650;
+            background: #292044;
+            border: 1px solid #514080;
+            color: #cbb8ff;
+            font-size: 11px;
+            font-weight: 700;
         }
 
         .report-btn {
             margin-top: 18px;
-            background: linear-gradient(110deg, #07865d, #10a879);
-            box-shadow: 0 5px 14px rgba(8,134,93,.15);
+            background: linear-gradient(110deg, #087c61, #10a879);
+            box-shadow: 0 7px 20px rgba(8,134,93,.15);
         }
 
         .report-btn:hover {
-            background: linear-gradient(110deg, #06704d, #078e65);
+            background: linear-gradient(110deg, #06694f, #078e65);
         }
 
         .empty {
-            color: #77748e;
-            background: #f8f7fc;
-            padding: 15px;
+            color: #999fb9;
+            background: #0c1225;
+            padding: 16px;
             border-radius: 10px;
-            border: 1px dashed #ded9ef;
-            font-size: 14px;
+            border: 1px dashed #39415f;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #727b9a;
+            padding: 28px 10px 5px;
+            margin-top: 30px;
+            border-top: 1px solid #242a42;
+            font-size: 12px;
         }
 
         @media(max-width: 700px) {
@@ -299,7 +399,7 @@
             }
 
             .hero {
-                padding: 28px 23px;
+                padding: 29px 22px;
             }
 
             .hero h1 {
@@ -308,11 +408,15 @@
 
             .card,
             .skill-box {
-                padding: 21px;
+                padding: 22px;
             }
 
             .score {
                 font-size: 36px;
+            }
+
+            .main {
+                padding: 23px 15px 40px;
             }
         }
     </style>
@@ -322,22 +426,32 @@
 
 <div class="main">
 
-    <a href="/dashboard/" class="back-link">
+    <a href="{% url 'dashboard' %}" class="back-link">
         ← Back to Dashboard
     </a>
 
     <section class="hero">
-        <h1>🎯 Smart Skill Gap Analyzer</h1>
-        <p>
-            Analyze your existing skills, identify missing skills
-            and discover how ready you are for your dream career.
-        </p>
+        <div class="hero-content">
+            <div class="hero-tag">AI-POWERED CAREER INSIGHTS</div>
+
+            <h1>🎯 Smart Skill Gap Analyzer</h1>
+
+            <p>
+                Discover your career readiness, identify missing technical skills
+                and build a focused learning strategy to move closer to your dream job.
+            </p>
+        </div>
     </section>
 
     <section class="card">
+
+        <div class="section-label">CAREER ANALYSIS</div>
+
         <h2>Select Your Career Goal</h2>
+
         <p class="description">
-            Choose a career role to analyze your skills and readiness.
+            Choose your target career role to compare your current skills
+            with industry-required skills.
         </p>
 
         <form method="POST">
@@ -360,38 +474,49 @@
                 Analyze My Skills →
             </button>
         </form>
+
     </section>
 
     {% if selected_role %}
 
         <section class="card">
-            <h2>📊 Your Career Readiness</h2>
+
+            <div class="section-label">YOUR ANALYSIS REPORT</div>
+
+            <h2>📊 Career Readiness Overview</h2>
 
             <p class="description">
-                Analysis for {{ selected_role.role_name }}
+                Personalized analysis for {{ selected_role.role_name }}
             </p>
 
             <div class="stats">
 
                 <div class="stat">
+                    <div class="stat-icon">🎯</div>
                     <h3>{{ readiness_score }}%</h3>
-                    <p>Readiness Score</p>
+                    <p>Career Readiness</p>
                 </div>
 
                 <div class="stat">
+                    <div class="stat-icon">✓</div>
                     <h3>{{ total_matched }}</h3>
                     <p>Matched Skills</p>
                 </div>
 
                 <div class="stat">
+                    <div class="stat-icon">📚</div>
                     <h3>{{ missing_skills|length }}</h3>
                     <p>Missing Skills</p>
                 </div>
 
             </div>
 
-            <div style="margin-top:28px;">
-                <strong>Overall Career Readiness</strong>
+            <div class="progress-section">
+
+                <div class="progress-heading">
+                    <span>Overall Career Readiness</span>
+                    <span>{{ readiness_score }}%</span>
+                </div>
 
                 <div class="progress-track">
                     <div class="progress-fill"
@@ -399,80 +524,111 @@
                     </div>
                 </div>
 
-                <div class="score">
-                    {{ readiness_score }}%
-                </div>
+                <div class="score">{{ readiness_score }}%</div>
 
-                <p style="color:#77748e;">
-                    Status: <strong>{{ readiness_label }}</strong>
+                <p style="color:#999fb9; font-size:13px; margin-top:7px;">
+                    Current Status:
+                    <span class="status">{{ readiness_label }}</span>
                 </p>
+
             </div>
+
         </section>
 
         <div class="skill-grid">
 
             <section class="skill-box">
-                <h2>✅ Your Matched Skills</h2>
-                <p>Skills you already have for this career.</p>
+
+                <div class="section-label">YOUR STRENGTHS</div>
+
+                <h2>✅ Matched Skills</h2>
+
+                <p>
+                    These skills are already present in your profile
+                    and match your selected career.
+                </p>
 
                 {% for skill in matched_skills %}
                     <div class="skill-item matched">
-                        ✓ {{ skill }}
+                        <span>✓</span>
+                        {{ skill }}
                     </div>
                 {% empty %}
                     <div class="empty">
-                        No matched skills found yet.
+                        No matched skills found yet. Start adding relevant skills to your profile.
                     </div>
                 {% endfor %}
+
             </section>
 
             <section class="skill-box">
-                <h2>📚 Skills You Need to Learn</h2>
+
+                <div class="section-label">GROWTH OPPORTUNITIES</div>
+
+                <h2>📚 Skills to Learn</h2>
+
                 <p>
-                    These skills are required to improve your career readiness.
+                    These skills are required to improve your career readiness
+                    and strengthen your technical profile.
                 </p>
 
                 {% for skill in missing_skills %}
                     <div class="skill-item missing">
-                        + {{ skill }}
+                        <span>＋</span>
+                        {{ skill }}
                     </div>
                 {% empty %}
                     <div class="empty">
-                        Great! You have all the required skills.
+                        Excellent! You have all the required skills for this role.
                     </div>
                 {% endfor %}
+
             </section>
 
         </div>
 
-        <section class="card" style="margin-top:26px;">
+        <section class="card" style="margin-top:25px;">
+
+            <div class="section-label">PERSONALIZED LEARNING PLAN</div>
+
             <h2>💡 Recommended Learning Priorities</h2>
 
             <p class="description">
-                Focus on these skills to improve your career readiness.
+                Focus on these skills to improve your career readiness
+                and close the identified skill gaps.
             </p>
 
             {% for item in recommendations %}
+
                 <div class="recommendation">
                     <strong>{{ item.skill }}</strong>
                     <br>
+
                     <span class="importance">
                         {{ item.importance }} Priority
                     </span>
                 </div>
+
             {% empty %}
+
                 <div class="empty">
-                    No additional learning recommendations.
+                    No additional learning recommendations. Keep improving your skills!
                 </div>
+
             {% endfor %}
 
             <a href="{% url 'download_career_report' %}?career={{ selected_role.id }}"
                class="btn report-btn">
                 ⬇ Download Career Report PDF
             </a>
+
         </section>
 
     {% endif %}
+
+    <footer class="footer">
+        SkillGraph © 2026 | Learn • Analyze • Grow
+    </footer>
 
 </div>
 

@@ -10,6 +10,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
@@ -18,15 +22,19 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6fb;
-            color: #172033;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(ellipse at 12% 8%, rgba(110,75,220,.18), transparent 40%),
+                radial-gradient(ellipse at 90% 75%, rgba(47,91,190,.13), transparent 40%),
+                #090b16;
+            color: #f1f0ff;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1350px;
             margin: auto;
-            padding: 35px 25px;
+            padding: 35px 28px;
         }
 
         .header {
@@ -34,31 +42,97 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 30px;
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .header-tag {
+            display: inline-block;
+            color: #a99af0;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
         }
 
         .header h1 {
-            color: #172554;
-            font-size: 28px;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+            margin-bottom: 9px;
         }
 
         .header p {
-            color: #64748b;
-            margin-top: 8px;
+            color: #9295ad;
+            font-size: 14px;
+            line-height: 1.6;
         }
 
         .back-btn {
-            background: #2563eb;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 9px;
+            background: rgba(139,92,246,.12);
+            color: #d6ccff;
+            padding: 13px 20px;
+            border-radius: 10px;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 13px;
+            border: 1px solid rgba(167,139,250,.3);
+            transition: .25s;
         }
 
         .back-btn:hover {
-            background: #1d4ed8;
+            background: #7652dc;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 34px;
+            border-radius: 20px;
+            margin-bottom: 28px;
+            background: linear-gradient(115deg, #392477, #5940b5 55%, #3158a8);
+            border: 1px solid rgba(196,181,253,.2);
+            box-shadow: 0 15px 45px rgba(63,45,145,.2);
+        }
+
+        .hero::after {
+            content: "✦";
+            position: absolute;
+            right: 60px;
+            top: -50px;
+            font-size: 190px;
+            color: rgba(255,255,255,.07);
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(255,255,255,.13);
+            color: #e6ddff;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 11px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: #e2dcff;
+            font-size: 13px;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
         }
 
         .stats {
@@ -69,65 +143,169 @@
         }
 
         .stat-card {
-            background: white;
-            padding: 24px;
-            border-radius: 15px;
-            border: 1px solid #e8edf5;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #191c32, #111427);
+            padding: 23px;
+            border-radius: 17px;
+            border: 1px solid #292d49;
+            transition: .25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #7660c7;
+            box-shadow: 0 12px 28px rgba(0,0,0,.2);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 20px;
+        }
+
+        .purple-icon {
+            background: rgba(139,92,246,.16);
+        }
+
+        .green-icon {
+            background: rgba(34,197,94,.13);
+        }
+
+        .blue-icon {
+            background: rgba(59,130,246,.14);
+        }
+
+        .orange-icon {
+            background: rgba(245,158,11,.13);
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: 800;
+            color: #f4f2ff;
+            margin-bottom: 7px;
         }
 
         .stat-card p {
-            color: #64748b;
-            font-size: 14px;
-            margin-bottom: 13px;
+            color: #9295ad;
+            font-size: 12px;
+            font-weight: 500;
         }
 
-        .stat-card h2 {
-            font-size: 30px;
-            color: #172554;
+        .stat-indicator {
+            font-size: 10px;
+            color: #737995;
         }
 
         .main-card {
-            background: white;
-            padding: 25px;
-            border-radius: 16px;
-            margin-bottom: 25px;
-            border: 1px solid #e8edf5;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            background: linear-gradient(145deg, #191c32, #111427);
+            padding: 26px;
+            border-radius: 18px;
+            margin-bottom: 23px;
+            border: 1px solid #292d49;
+            box-shadow: 0 8px 25px rgba(0,0,0,.13);
         }
 
-        .main-card h2 {
-            font-size: 20px;
-            margin-bottom: 20px;
-            color: #172554;
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
         }
 
-        .chart-description {
-            color: #64748b;
-            font-size: 14px;
-            margin-top: -10px;
-            margin-bottom: 20px;
+        .section-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(139,92,246,.15);
+            font-size: 19px;
+        }
+
+        .section-heading h2 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #f0efff;
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            color: #8186a3;
+            font-size: 11px;
         }
 
         .progress-info {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 10px;
-            color: #475569;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: #b9bad0;
+            font-size: 12px;
+        }
+
+        .progress-info strong {
+            color: #c4b5fd;
+            font-weight: 800;
         }
 
         .progress-bar {
             width: 100%;
             height: 13px;
-            background: #e8edf5;
+            background: #292d49;
             border-radius: 20px;
             overflow: hidden;
         }
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #2563eb, #14b8a6);
+            background: linear-gradient(90deg, #8b5cf6, #38bdf8);
             border-radius: 20px;
+            transition: width .6s ease;
+        }
+
+        .overall-content {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .overall-number {
+            min-width: 125px;
+            min-height: 125px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: radial-gradient(circle, #28204c, #17152c);
+            border: 7px solid #55409b;
+            box-shadow: 0 0 25px rgba(139,92,246,.13);
+        }
+
+        .overall-number strong {
+            font-size: 27px;
+            color: #c4b5fd;
+        }
+
+        .overall-number span {
+            font-size: 9px;
+            color: #999bb8;
+            margin-top: 4px;
         }
 
         .chart-grid {
@@ -137,74 +315,175 @@
         }
 
         .chart-box {
-            height: 300px;
+            height: 290px;
             position: relative;
         }
 
+        .chart-description {
+            color: #8186a3;
+            font-size: 12px;
+            margin-top: -12px;
+            margin-bottom: 20px;
+        }
+
         .roadmap-card {
-            border: 1px solid #e5eaf2;
-            border-radius: 12px;
-            padding: 20px;
+            background: #13172b;
+            border: 1px solid #303451;
+            border-radius: 14px;
+            padding: 22px;
             margin-bottom: 15px;
+            transition: .25s;
+        }
+
+        .roadmap-card:hover {
+            border-color: #7964c9;
+            transform: translateY(-2px);
         }
 
         .roadmap-card h3 {
-            color: #1e3a8a;
-            margin-bottom: 8px;
+            color: #e5ddff;
+            font-size: 16px;
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
         }
 
         .roadmap-card p {
-            color: #64748b;
-            margin-bottom: 15px;
-            font-size: 14px;
+            color: #9295ad;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+
+        .roadmap-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 12px;
+            color: #a7aac2;
+            font-size: 11px;
+        }
+
+        .roadmap-meta strong {
+            color: #c4b5fd;
+            font-size: 13px;
         }
 
         .empty {
             text-align: center;
-            padding: 30px 10px;
-            color: #64748b;
+            padding: 40px 15px;
+            color: #9295ad;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty h3 {
+            color: #e5ddff;
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .empty p {
+            font-size: 12px;
+            margin-bottom: 18px;
         }
 
         .empty a {
             display: inline-block;
-            margin-top: 15px;
-            color: #2563eb;
-            font-weight: bold;
+            padding: 12px 19px;
+            color: white;
+            background: linear-gradient(110deg, #7651df, #5279e5);
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 12px;
             text-decoration: none;
         }
 
         .chart-error {
-            color: #dc2626;
+            color: #ff9ba9;
+            background: rgba(190,55,75,.12);
+            border: 1px solid rgba(248,113,133,.25);
             padding: 15px;
             text-align: center;
             display: none;
+            border-radius: 10px;
+            font-size: 12px;
         }
 
-        @media(max-width: 800px) {
+        .footer {
+            text-align: center;
+            padding: 25px 10px;
+            margin-top: 30px;
+            color: #a5a5bf;
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,.08);
+        }
+
+        .footer p {
+            color: #686d89;
+            margin-top: 8px;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        @media(max-width: 950px) {
             .stats {
                 grid-template-columns: repeat(2, 1fr);
             }
+        }
 
+        @media(max-width: 750px) {
             .chart-grid {
                 grid-template-columns: 1fr;
             }
         }
 
-        @media(max-width: 480px) {
-            .stats {
-                grid-template-columns: 1fr;
+        @media(max-width: 500px) {
+            .container {
+                padding: 22px 14px;
             }
 
-            .container {
-                padding: 20px 14px;
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 11px;
+            }
+
+            .stat-card {
+                padding: 17px;
+            }
+
+            .stat-number {
+                font-size: 25px;
             }
 
             .header h1 {
                 font-size: 23px;
             }
 
+            .hero {
+                padding: 26px 20px;
+            }
+
+            .hero h2 {
+                font-size: 22px;
+            }
+
             .main-card {
-                padding: 18px;
+                padding: 19px;
+            }
+
+            .overall-content {
+                grid-template-columns: 1fr;
+            }
+
+            .overall-number {
+                margin: auto;
+            }
+
+            .chart-box {
+                height: 260px;
             }
         }
     </style>
@@ -214,11 +493,11 @@
 
 <div class="container">
 
-    <!-- Header -->
     <header class="header">
         <div>
+            <span class="header-tag">SKILLGRAPH / ANALYTICS</span>
             <h1>Progress Analytics</h1>
-            <p>Track your learning journey and career preparation.</p>
+            <p>Monitor your learning performance and track your career preparation.</p>
         </div>
 
         <a href="{% url 'dashboard' %}" class="back-btn">
@@ -226,54 +505,97 @@
         </a>
     </header>
 
-    <!-- Statistics -->
+    <section class="hero">
+        <span class="hero-label">YOUR LEARNING INSIGHTS</span>
+        <h2>📊 Track Your Growth</h2>
+        <p>
+            Every completed step brings you closer to your career goal.
+            Analyze your learning activity, monitor your progress, and keep moving forward.
+        </p>
+    </section>
+
     <section class="stats">
 
         <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon purple-icon">📚</div>
+                <span class="stat-indicator">TOTAL</span>
+            </div>
+            <h2 class="stat-number">{{ total_steps|default:0 }}</h2>
             <p>Total Learning Steps</p>
-            <h2>{{ total_steps|default:0 }}</h2>
         </div>
 
         <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon green-icon">✓</div>
+                <span class="stat-indicator">DONE</span>
+            </div>
+            <h2 class="stat-number">{{ completed_steps|default:0 }}</h2>
             <p>Completed Steps</p>
-            <h2>{{ completed_steps|default:0 }}</h2>
         </div>
 
         <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon blue-icon">⚡</div>
+                <span class="stat-indicator">ACTIVE</span>
+            </div>
+            <h2 class="stat-number">{{ in_progress_steps|default:0 }}</h2>
             <p>In Progress</p>
-            <h2>{{ in_progress_steps|default:0 }}</h2>
         </div>
 
         <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon orange-icon">◷</div>
+                <span class="stat-indicator">UP NEXT</span>
+            </div>
+            <h2 class="stat-number">{{ pending_steps|default:0 }}</h2>
             <p>Pending Steps</p>
-            <h2>{{ pending_steps|default:0 }}</h2>
         </div>
 
     </section>
 
-    <!-- Overall Progress -->
     <section class="main-card">
 
-        <h2>Overall Learning Progress</h2>
-
-        <div class="progress-info">
-            <span>Course Completion</span>
-            <strong>{{ overall_percentage|default:0 }}%</strong>
+        <div class="section-heading">
+            <div class="section-icon">🚀</div>
+            <div>
+                <h2>Overall Learning Progress</h2>
+                <p>Your complete learning journey at a glance</p>
+            </div>
         </div>
 
-        <div class="progress-bar">
-            <div class="progress-fill"
-                 style="width: {{ overall_percentage|default:0 }}%;">
+        <div class="overall-content">
+            <div>
+                <div class="progress-info">
+                    <span>Course Completion</span>
+                    <strong>{{ overall_percentage|default:0 }}%</strong>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill"
+                         style="width: {{ overall_percentage|default:0 }}%;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="overall-number">
+                <strong>{{ overall_percentage|default:0 }}%</strong>
+                <span>COMPLETED</span>
             </div>
         </div>
 
     </section>
 
-    <!-- Charts -->
     <section class="chart-grid">
 
         <div class="main-card">
-            <h2>Learning Status Overview</h2>
+            <div class="section-heading">
+                <div class="section-icon">📊</div>
+                <div>
+                    <h2>Learning Status Overview</h2>
+                    <p>Compare your learning steps by status</p>
+                </div>
+            </div>
 
             <div class="chart-box">
                 <canvas id="statusChart"></canvas>
@@ -281,7 +603,13 @@
         </div>
 
         <div class="main-card">
-            <h2>Progress Distribution</h2>
+            <div class="section-heading">
+                <div class="section-icon">🍩</div>
+                <div>
+                    <h2>Progress Distribution</h2>
+                    <p>Visual breakdown of your learning activity</p>
+                </div>
+            </div>
 
             <div class="chart-box">
                 <canvas id="progressChart"></canvas>
@@ -290,13 +618,18 @@
 
     </section>
 
-    <!-- Weekly Activity -->
     <section class="main-card">
 
-        <h2>Weekly Learning Activity</h2>
+        <div class="section-heading">
+            <div class="section-icon">📈</div>
+            <div>
+                <h2>Weekly Learning Activity</h2>
+                <p>Your completed learning steps over the last 7 days</p>
+            </div>
+        </div>
 
         <p class="chart-description">
-            Track your completed learning steps over the last 7 days.
+            Observe your learning consistency and weekly performance.
         </p>
 
         <div class="chart-box">
@@ -305,10 +638,15 @@
 
     </section>
 
-    <!-- Roadmap Progress -->
     <section class="main-card">
 
-        <h2>Roadmap Wise Progress</h2>
+        <div class="section-heading">
+            <div class="section-icon">🗺️</div>
+            <div>
+                <h2>Roadmap Wise Progress</h2>
+                <p>Track the completion status of each learning roadmap</p>
+            </div>
+        </div>
 
         {% for item in roadmap_data %}
 
@@ -316,11 +654,9 @@
 
                 <h3>{{ item.roadmap.title }}</h3>
 
-                <p>
-                    Career Goal: {{ item.roadmap.career_goal }}
-                </p>
+                <p>Career Goal: {{ item.roadmap.career_goal }}</p>
 
-                <div class="progress-info">
+                <div class="roadmap-meta">
                     <span>
                         {{ item.completed }} / {{ item.total }} completed
                     </span>
@@ -339,9 +675,9 @@
         {% empty %}
 
             <div class="empty">
+                <div class="empty-icon">🗺️</div>
                 <h3>No Learning Roadmap Found</h3>
-
-                <p>Create a roadmap to start tracking your progress.</p>
+                <p>Create your first roadmap to start tracking your progress.</p>
 
                 <a href="{% url 'create_roadmap' %}">
                     Create Learning Roadmap →
@@ -356,27 +692,28 @@
         Charts could not be loaded. Please check your internet connection.
     </p>
 
+    <footer class="footer">
+        SkillGraph © 2026
+        <p>LEARN • ANALYZE • GROW</p>
+    </footer>
+
 </div>
 
-<!-- Safely pass Django data to JavaScript -->
 {{ weekly_labels|json_script:"weekly-labels-data" }}
 {{ weekly_completed|json_script:"weekly-completed-data" }}
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Check Chart.js
     if (typeof Chart === "undefined") {
         document.getElementById("chartError").style.display = "block";
         return;
     }
 
-    // Statistics
     const completed = Number("{{ completed_steps|default:0 }}");
     const inProgress = Number("{{ in_progress_steps|default:0 }}");
     const pending = Number("{{ pending_steps|default:0 }}");
 
-    // Weekly data from Django
     const weeklyLabels = JSON.parse(
         document.getElementById("weekly-labels-data").textContent
     );
@@ -385,14 +722,31 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("weekly-completed-data").textContent
     );
 
-    // Common chart colors
     const chartColors = [
-        "#16a34a",
-        "#2563eb",
+        "#22c55e",
+        "#60a5fa",
         "#f59e0b"
     ];
 
-    // Chart 1: Learning Status Overview
+    const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                labels: {
+                    color: "#b9bad0",
+                    padding: 18,
+                    usePointStyle: true,
+                    font: {
+                        family: "Inter",
+                        size: 11
+                    }
+                }
+            }
+        }
+    };
+
+    // Learning Status Chart
     new Chart(document.getElementById("statusChart"), {
         type: "bar",
 
@@ -404,32 +758,37 @@ document.addEventListener("DOMContentLoaded", function () {
                 data: [completed, inProgress, pending],
                 backgroundColor: chartColors,
                 borderRadius: 8,
-                barThickness: 45
+                barThickness: 38
             }]
         },
 
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
+            ...commonOptions,
 
             scales: {
+                x: {
+                    ticks: { color: "#a5a8c0" },
+                    grid: { display: false }
+                },
                 y: {
                     beginAtZero: true,
                     ticks: {
+                        color: "#858aa8",
                         precision: 0
+                    },
+                    grid: {
+                        color: "rgba(255,255,255,.07)"
                     }
                 }
             },
 
             plugins: {
-                legend: {
-                    display: false
-                }
+                legend: { display: false }
             }
         }
     });
 
-    // Chart 2: Progress Distribution
+    // Progress Distribution Chart
     new Chart(document.getElementById("progressChart"), {
         type: "doughnut",
 
@@ -439,25 +798,26 @@ document.addEventListener("DOMContentLoaded", function () {
             datasets: [{
                 data: [completed, inProgress, pending],
                 backgroundColor: chartColors,
-                borderWidth: 2,
-                borderColor: "#ffffff",
-                hoverOffset: 8
+                borderWidth: 3,
+                borderColor: "#191c32",
+                hoverOffset: 9
             }]
         },
 
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
+            ...commonOptions,
+            cutout: "68%",
 
             plugins: {
                 legend: {
-                    position: "bottom"
+                    position: "bottom",
+                    labels: commonOptions.plugins.legend.labels
                 }
             }
         }
     });
 
-    // Chart 3: Weekly Learning Activity
+    // Weekly Learning Activity
     new Chart(document.getElementById("weeklyChart"), {
         type: "line",
 
@@ -467,31 +827,34 @@ document.addEventListener("DOMContentLoaded", function () {
             datasets: [{
                 label: "Completed Steps",
                 data: weeklyData,
-                borderColor: "#2563eb",
-                backgroundColor: "rgba(37, 99, 235, 0.12)",
+                borderColor: "#9b7cf5",
+                backgroundColor: "rgba(139,92,246,.15)",
                 fill: true,
                 tension: 0.4,
                 pointRadius: 5,
-                pointHoverRadius: 7,
-                pointBackgroundColor: "#2563eb"
+                pointHoverRadius: 8,
+                pointBackgroundColor: "#b69aff",
+                pointBorderColor: "#191c32",
+                pointBorderWidth: 2
             }]
         },
 
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
-
-            plugins: {
-                legend: {
-                    position: "bottom"
-                }
-            },
+            ...commonOptions,
 
             scales: {
+                x: {
+                    ticks: { color: "#a5a8c0" },
+                    grid: { display: false }
+                },
                 y: {
                     beginAtZero: true,
                     ticks: {
+                        color: "#858aa8",
                         precision: 0
+                    },
+                    grid: {
+                        color: "rgba(255,255,255,.07)"
                     }
                 }
             }
